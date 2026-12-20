@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="pl" class="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Kosztometr Auta — Peugeot 206 1.1</title>
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Kosztometr" />
+    <meta name="theme-color" content="#dc2626" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'] },
+                    colors: {
+                        surface: { 850: '#141923', 900: '#0f131c', 950: '#090c12' }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        :root {
+            --bg: #0b101b;
+            --card: #121a2b;
+            --card-2: #182238;
+            --border: rgba(148, 163, 184, 0.16);
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --accent: #ef4444;
+        }
+        * { box-sizing: border-box; }
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .app-shell {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: calc(20px + env(safe-area-inset-top, 0px)) 20px calc(104px + env(safe-area-inset-bottom, 0px));
+        }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+        }
+        .form-grid-2,
+        .grid-2-safe {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+        .form-grid-2 > *,
+        .grid-2-safe > * { min-width: 0; }
+        label.field-label,
+        label.form-label {
+            display: block;
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            min-height: 46px;
+            padding: 11px 16px !important;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--card-2);
+            color: var(--text);
+            font-size: 15px;
+            line-height: 1.35;
+            -webkit-appearance: none;
+            appearance: none;
+            outline: none;
+        }
+        select {
+            padding-right: 36px !important;
+            text-overflow: ellipsis;
+        }
+        textarea { min-height: 92px; padding: 12px 16px !important; resize: vertical; }
+        input:focus, select:focus, textarea:focus { border-color: #ef4444; }
+
+        .search-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            width: 18px;
+            height: 18px;
+            color: #94a3b8;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .search-input,
+        input.search-input,
+        .search-wrapper input[type="text"] {
+            padding-left: 48px !important;
+            padding-right: 16px !important;
+            text-indent: 14px;
+        }
+        .btn {
+            min-height: 44px;
+            padding: 10px 18px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--card-2);
+            color: #f8fafc;
+            font-weight: 600;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: #dc2626;
+            border-color: #ef4444;
+            color: #fff;
+        }
+        .bottom-nav {
+            position: fixed;
+            left: 0; right: 0; bottom: 0;
+            background: rgba(9, 12, 18, 0.94);
+            backdrop-filter: blur(14px);
+            border-top: 1px solid var(--border);
+            padding: 8px calc(10px + env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) calc(10px + env(safe-area-inset-left, 0px));
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 6px;
+            z-index: 40;
+        }
+        .bottom-nav button {
+            background: transparent;
+            border: 0;
+            color: #94a3b8;
+            font-size: 11px;
+            font-weight: 600;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            padding: 6px 2px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+        .bottom-nav button.active {
+            color: #fff;
+            background: rgba(220, 38, 38, 0.24);
+        }
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            background: rgba(148, 163, 184, 0.16);
+            color: #e2e8f0;
+        }
+        .toast {
+            position: fixed;
+            top: calc(16px + env(safe-area-inset-top, 0px));
+            left: 50%;
+            transform: translateX(-50%);
+            background: #18181b;
+            border: 1px solid rgba(255,255,255,0.16);
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            z-index: 60;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+        .toast.show { opacity: 1; }
+    </style>
+</head>
+<body>
+    <div id="toast" class="toast"></div>
+
+    <div class="app-shell">
+        <header class="flex items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-3">
+                <img src="apple-touch-icon.png" alt="Peugeot 206" onerror="this.style.display='none'" class="w-11 h-11 rounded-xl border border-white/15 object-cover" />
+                <div>
+                    <h1 class="text-lg font-bold leading-tight">Kosztometr Auta</h1>
+                    <p class="text-xs text-slate-400">Peugeot 206 1.1 (1999) · Tarnobrzeg</p>
+                </div>
+            </div>
+            <div class="hidden sm:flex items-center gap-2">
+                <button class="btn" onclick="switchView('dashboard')">Pulpit</button>
+                <button class="btn" onclick="switchView('stations')">Stacje</button>
+                <button class="btn" onclick="switchView('courier')">Paczki</button>
+                <button class="btn" onclick="switchView('history')">Historia</button>
+                <button class="btn btn-primary" onclick="openEntryForm()">+ Dodaj wpis</button>
+            </div>
+        </header>
+
+        <!-- PULPIT -->
+        <section id="view-dashboard" class="space-y-4">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                <div class="card">
+                    <div class="text-xs text-slate-400">Faktyczny koszt 1 km</div>
+                    <div id="kpiTco" class="text-2xl font-extrabold mt-1">0,00 zł</div>
+                    <div id="kpiTcoSplit" class="text-xs text-slate-400 mt-1">paliwo + serwis</div>
+                </div>
+                <div class="card">
+                    <div class="text-xs text-slate-400">Średnie spalanie</div>
+                    <div id="kpiFuel" class="text-2xl font-extrabold mt-1">0,0 L/100</div>
+                    <div class="text-xs text-slate-400 mt-1">metoda „do pełna”</div>
+                </div>
+                <div class="card">
+                    <div class="text-xs text-slate-400">Łączne wydatki</div>
+                    <div id="kpiSpend" class="text-2xl font-extrabold mt-1">0 zł</div>
+                    <div id="kpiKm" class="text-xs text-slate-400 mt-1">0 km</div>
+                </div>
+                <div class="card">
+                    <div class="text-xs text-slate-400">Zysk netto (paczki)</div>
+                    <div id="kpiNet" class="text-2xl font-extrabold mt-1 text-emerald-400">0 zł</div>
+                    <div id="kpiPkg" class="text-xs text-slate-400 mt-1">0 paczek</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div class="card">
+                    <h2 class="text-sm font-bold mb-3">Spalanie (L/100 km) i cena paliwa</h2>
+                    <canvas id="chartFuel" height="190"></canvas>
+                </div>
+                <div class="card">
+                    <h2 class="text-sm font-bold mb-3">Porównanie stacji — zasięg na 100 zł (km)</h2>
+                    <canvas id="chartStations" height="190"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- STACJE -->
+        <section id="view-stations" class="hidden space-y-4">
+            <div class="card">
+                <h2 class="text-base font-bold mb-1">Ranking stacji paliw</h2>
+                <p class="text-xs text-slate-400 mb-3">Zasięg na 100 zł, spalanie L/100 km oraz orientacyjny zasięg na pełnym baku.</p>
+                <div id="stationsList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            </div>
+        </section>
+
+        <!-- PACZKI / KILOMETRÓWKA -->
+        <section id="view-courier" class="hidden space-y-4">
+            <div class="card">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <div>
+                        <h2 class="text-base font-bold">Paczki i kilometrówka</h2>
+                        <p class="text-xs text-slate-400">Przychód z paczek + kilometrówka minus realne TCO/km.</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="openCourierForm()">+ Trasa</button>
+                </div>
+                <div id="courierSummary" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4"></div>
+                <div id="courierList" class="space-y-2"></div>
+            </div>
+        </section>
+
+        <!-- HISTORIA -->
+        <section id="view-history" class="hidden space-y-4">
+            <div class="card space-y-3">
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                    <div class="search-wrapper flex-1">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input id="searchInput" type="text" class="search-input" placeholder="Szukaj stacji, notatki, kategorii..." oninput="renderHistory()" />
+                    </div>
+                    <select id="stationFilter" class="sm:w-52" onchange="renderHistory()">
+                        <option value="">Wszystkie stacje</option>
+                    </select>
+                </div>
+                <div id="historyList" class="space-y-2"></div>
+            </div>
+        </section>
+
+        <!-- USTAWIENIA -->
+        <section id="view-settings" class="hidden space-y-4">
+            <div class="card space-y-4">
+                <h2 class="text-base font-bold">Ustawienia i kopia zapasowa</h2>
+                <div class="grid-2-safe">
+                    <div>
+                        <label class="form-label">Pojemność baku (L)</label>
+                        <input id="cfgTank" type="number" step="1" value="50" />
+                    </div>
+                    <div>
+                        <label class="form-label">Koszt stały / mies. (zł)</label>
+                        <input id="cfgFixed" type="number" step="10" value="180" />
+                    </div>
+                    <div>
+                        <label class="form-label">Stawka za paczkę (zł)</label>
+                        <input id="cfgPkgRate" type="number" step="0.1" value="3.5" />
+                    </div>
+                    <div>
+                        <label class="form-label">Kilometrówka / km (zł)</label>
+                        <input id="cfgKmRate" type="number" step="0.05" value="0.9" />
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button class="btn btn-primary" onclick="saveSettings()">Zapisz ustawienia</button>
+                    <button class="btn" onclick="exportJSON()">Eksport JSON</button>
+                    <button class="btn" onclick="exportCSV()">Eksport CSV</button>
+                    <button class="btn" onclick="resetDemo()">Dane demo</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PEŁNOEKRANOWY FORMULARZ WPISU -->
+        <section id="view-entry-form" class="hidden space-y-4">
+            <div class="card space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 id="entryFormTitle" class="text-base font-bold">Nowy wpis</h2>
+                    <button class="btn" onclick="switchView('dashboard')">← Powrót</button>
+                </div>
+                <input type="hidden" id="entryId" />
+                <div class="grid-2-safe">
+                    <div>
+                        <label class="form-label">Data</label>
+                        <input id="entryDate" type="date" />
+                    </div>
+                    <div>
+                        <label class="form-label">Przebieg (km)</label>
+                        <input id="entryOdo" type="number" step="1" placeholder="np. 241900" />
+                    </div>
+                </div>
+                <div class="grid-2-safe">
+                    <div>
+                        <label class="form-label">Typ wpisu</label>
+                        <select id="entryType" onchange="toggleEntryFields()">
+                            <option value="fuel">Tankowanie</option>
+                            <option value="service">Serwis / Koszt</option>
+                        </select>
+                    </div>
+                    <div id="stationField">
+                        <label class="form-label">Stacja paliw</label>
+                        <select id="entryStation">
+                            <option value="Orlen">Orlen</option>
+                            <option value="Circle K">Circle K</option>
+                            <option value="BP">BP</option>
+                            <option value="Shell">Shell</option>
+                            <option value="Moya">Moya</option>
+                            <option value="Auchan">Auchan</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="subcatField" class="hidden space-y-1.5">
+                    <label class="form-label">Podkategoria</label>
+                    <select id="entrySubcat">
+                        <option value="Olej i filtry">Olej i filtry</option>
+                        <option value="Serwis / Naprawa">Serwis / Naprawa</option>
+                        <option value="Części">Części</option>
+                        <option value="OC/AC">OC/AC</option>
+                        <option value="Przegląd techniczny">Przegląd techniczny</option>
+                        <option value="Myjnia">Myjnia</option>
+                        <option value="Inne">Inne</option>
+                    </select>
+                </div>
+
+                <div id="fuelFields" class="grid-2-safe">
+                    <div>
+                        <label class="form-label">Litry (L)</label>
+                        <input id="entryLiters" type="number" step="0.01" oninput="calcFuel('liters')" />
+                    </div>
+                    <div>
+                        <label class="form-label">Cena / L (zł)</label>
+                        <input id="entryPrice" type="number" step="0.01" oninput="calcFuel('price')" />
+                    </div>
+                </div>
+
+                <div class="grid-2-safe">
+                    <div class="pt-1">
+                        <label class="form-label">Kwota całkowita (PLN)</label>
+                        <input id="entryAmount" type="number" step="0.01" oninput="calcFuel('amount')" class="font-extrabold text-amber-400" />
+                    </div>
+                    <div class="flex items-end pb-2">
+                        <label class="flex items-center gap-2.5 text-sm font-medium cursor-pointer">
+                            <input id="entryFull" type="checkbox" checked class="w-4 h-4 accent-red-600" />
+                            Tankowanie do pełna
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="form-label">Notatka</label>
+                    <input id="entryNote" type="text" placeholder="np. trasa Tarnobrzeg - Baranów" />
+                </div>
+
+                <div class="flex gap-2.5 pt-1">
+                    <button class="btn btn-primary flex-1" onclick="saveEntry()">Zapisz wpis</button>
+                    <button class="btn" onclick="switchView('history')">Anuluj</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PEŁNOEKRANOWY FORMULARZ TRASY -->
+        <section id="view-courier-form" class="hidden space-y-4">
+            <div class="card space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-base font-bold">Nowa trasa kurierska</h2>
+                    <button class="btn" onclick="switchView('courier')">← Powrót</button>
+                </div>
+                <div class="grid-2-safe">
+                    <div>
+                        <label class="form-label">Data</label>
+                        <input id="courDate" type="date" />
+                    </div>
+                    <div>
+                        <label class="form-label">Liczba paczek</label>
+                        <input id="courPkgs" type="number" step="1" value="20" />
+                    </div>
+                </div>
+                <div class="grid-2-safe">
+                    <div>
+                        <label class="form-label">Kilometry trasy</label>
+                        <input id="courKm" type="number" step="0.1" value="45" />
+                    </div>
+                    <div>
+                        <label class="form-label">Stawka za paczkę (zł)</label>
+                        <input id="courPkgRate" type="number" step="0.1" />
+                    </div>
+                </div>
+                <div class="grid-2-safe">
+                    <div>
+                        <label class="form-label">Kilometrówka / km (zł)</label>
+                        <input id="courKmRate" type="number" step="0.05" />
+                    </div>
+                    <div>
+                        <label class="form-label">Notatka</label>
+                        <input id="courNote" type="text" placeholder="np. wieczorna trasa" />
+                    </div>
+                </div>
+                <button class="btn btn-primary w-full" onclick="saveCourier()">Zapisz trasę</button>
+            </div>
+        </section>
+    </div>
+
+    <nav class="bottom-nav">
+        <button id="nav-dashboard" class="active" onclick="switchView('dashboard')">📊<span>Pulpit</span></button>
+        <button id="nav-stations" onclick="switchView('stations')">⛽<span>Stacje</span></button>
+        <button id="nav-entry-form" onclick="openEntryForm()">➕<span>Wpis</span></button>
+        <button id="nav-courier" onclick="switchView('courier')">📦<span>Paczki</span></button>
+        <button id="nav-history" onclick="switchView('history')">📋<span>Historia</span></button>
+    </nav>
+
+    <script>
+        const STORAGE_KEY = 'kosztometr_peugeot206_preview_v1';
+        const DEMO = {
+            settings: { tankCapacity: 50, monthlyFixed: 180, pkgRate: 3.5, kmRate: 0.9 },
+            entries: [
+                { id: 1, date: '2026-11-28', odo: 239800, type: 'fuel', station: 'Orlen', subcat: '', liters: 38.4, price: 6.19, amount: 237.7, full: true, note: 'Punkt startowy' },
+                { id: 2, date: '2026-12-05', odo: 240460, type: 'fuel', station: 'Circle K', subcat: '', liters: 39.1, price: 6.14, amount: 240.07, full: true, note: 'Dojazdy' },
+                { id: 3, date: '2026-12-12', odo: 241120, type: 'fuel', station: 'BP', subcat: '', liters: 37.8, price: 6.24, amount: 235.87, full: true, note: 'Pełny bak' },
+                { id: 4, date: '2026-12-18', odo: 241760, type: 'fuel', station: 'Auchan', subcat: '', liters: 36.5, price: 5.99, amount: 218.64, full: true, note: 'Tankowanie' },
+                { id: 5, date: '2026-12-10', odo: 240900, type: 'service', station: '', subcat: 'Olej i filtry', liters: 0, price: 0, amount: 260, full: false, note: 'Przegląd okresowy' }
+            ],
+            courier: [
+                { id: 1, date: '2026-12-15', packages: 20, km: 44, pkgRate: 3.5, kmRate: 0.9, note: 'Wieczór Tarnobrzeg' },
+                { id: 2, date: '2026-12-16', packages: 22, km: 48, pkgRate: 3.5, kmRate: 0.9, note: 'Wieczór Tarnobrzeg' }
+            ]
+        };
+
+        let state = loadState();
+        let chartFuel = null, chartStations = null;
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.add('show');
+            setTimeout(() => el.classList.remove('show'), 2200);
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? { ...structuredClone(DEMO), ...JSON.parse(raw) } : structuredClone(DEMO);
+            } catch {
+                return structuredClone(DEMO);
+            }
+        }
+        function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+        function switchView(view) {
+            document.querySelectorAll("section[id^='view-']").forEach(s => s.classList.add('hidden'));
+            const target = document.getElementById('view-' + view);
+            if (target) target.classList.remove('hidden');
+            document.querySelectorAll('.bottom-nav button').forEach(b => b.classList.remove('active'));
+            const nav = document.getElementById('nav-' + view);
+            if (nav) nav.classList.add('active');
+            window.scrollTo(0, 0);
+            renderAll();
+        }
+
+        function toggleEntryFields() {
+            const isFuel = document.getElementById('entryType').value === 'fuel';
+            document.getElementById('stationField').classList.toggle('hidden', !isFuel);
+            document.getElementById('fuelFields').classList.toggle('hidden', !isFuel);
+            document.getElementById('subcatField').classList.toggle('hidden', isFuel);
+        }
+
+        function calcFuel(source) {
+            const lEl = document.getElementById('entryLiters');
+            const pEl = document.getElementById('entryPrice');
+            const aEl = document.getElementById('entryAmount');
+            const l = parseFloat(lEl.value) || 0;
+            const p = parseFloat(pEl.value) || 0;
+            const a = parseFloat(aEl.value) || 0;
+            if (source === 'liters' || source === 'price') {
+                if (l > 0 && p > 0) aEl.value = (l * p).toFixed(2);
+            } else if (source === 'amount' && a > 0 && p > 0 && !l) {
+                lEl.value = (a / p).toFixed(2);
+            }
+        }
+
+        function openEntryForm(entry = null) {
+            document.getElementById('entryFormTitle').textContent = entry ? 'Edytuj wpis' : 'Nowy wpis';
+            document.getElementById('entryId').value = entry ? entry.id : '';
+            document.getElementById('entryDate').value = entry ? entry.date : new Date().toISOString().slice(0, 10);
+            document.getElementById('entryOdo').value = entry ? entry.odo : '';
+            document.getElementById('entryType').value = entry ? entry.type : 'fuel';
+            document.getElementById('entryStation').value = entry && entry.station ? entry.station : 'Orlen';
+            document.getElementById('entrySubcat').value = entry && entry.subcat ? entry.subcat : 'Olej i filtry';
+            document.getElementById('entryLiters').value = entry ? entry.liters : '';
+            document.getElementById('entryPrice').value = entry ? entry.price : '';
+            document.getElementById('entryAmount').value = entry ? entry.amount : '';
+            document.getElementById('entryFull').checked = entry ? !!entry.full : true;
+            document.getElementById('entryNote').value = entry ? entry.note : '';
+            toggleEntryFields();
+            switchView('entry-form');
+        }
+
+        function openCourierForm() {
+            document.getElementById('courDate').value = new Date().toISOString().slice(0, 10);
+            document.getElementById('courPkgRate').value = state.settings.pkgRate;
+            document.getElementById('courKmRate').value = state.settings.kmRate;
+            switchView('courier-form');
+        }
+
+        function saveEntry() {
+            const idVal = document.getElementById('entryId').value;
+            const type = document.getElementById('entryType').value;
+            const item = {
+                id: idVal ? Number(idVal) : Date.now(),
+                date: document.getElementById('entryDate').value || new Date().toISOString().slice(0, 10),
+                odo: Number(document.getElementById('entryOdo').value) || 0,
+                type,
+                station: type === 'fuel' ? document.getElementById('entryStation').value : '',
+                subcat: type === 'service' ? document.getElementById('entrySubcat').value : '',
+                liters: type === 'fuel' ? (parseFloat(document.getElementById('entryLiters').value) || 0) : 0,
+                price: type === 'fuel' ? (parseFloat(document.getElementById('entryPrice').value) || 0) : 0,
+                amount: parseFloat(document.getElementById('entryAmount').value) || 0,
+                full: type === 'fuel' ? document.getElementById('entryFull').checked : false,
+                note: document.getElementById('entryNote').value.trim()
+            };
+            if (idVal) state.entries = state.entries.map(e => e.id === item.id ? item : e);
+            else state.entries.push(item);
+            saveState();
+            showToast('Zapisano wpis');
+            switchView('history');
+        }
+
+        function deleteEntry(id) {
+            state.entries = state.entries.filter(e => e.id !== id);
+            saveState();
+            showToast('Usunięto wpis');
+            renderAll();
+        }
+
+        function saveCourier() {
+            state.courier.push({
+                id: Date.now(),
+                date: document.getElementById('courDate').value || new Date().toISOString().slice(0, 10),
+                packages: Number(document.getElementById('courPkgs').value) || 0,
+                km: parseFloat(document.getElementById('courKm').value) || 0,
+                pkgRate: parseFloat(document.getElementById('courPkgRate').value) || 0,
+                kmRate: parseFloat(document.getElementById('courKmRate').value) || 0,
+                note: document.getElementById('courNote').value.trim()
+            });
+            saveState();
+            showToast('Dodano trasę');
+            switchView('courier');
+        }
+
+        function computeMetrics() {
+            const fuels = state.entries.filter(e => e.type === 'fuel' && e.odo > 0).sort((a, b) => a.odo - b.odo);
+            const segments = [];
+            for (let i = 1; i < fuels.length; i++) {
+                const prev = fuels[i - 1], cur = fuels[i];
+                const dist = cur.odo - prev.odo;
+                if (dist > 0 && cur.full && cur.liters > 0) {
+                    const l100 = (cur.liters / dist) * 100;
+                    const km100zl = cur.amount > 0 ? (dist / cur.amount) * 100 : 0;
+                    segments.push({ date: cur.date, station: cur.station || 'Inna', dist, l100, km100zl, price: cur.price });
+                }
+            }
+            const totalSpend = state.entries.reduce((s, e) => s + (e.amount || 0), 0);
+            const fuelSpend = state.entries.filter(e => e.type === 'fuel').reduce((s, e) => s + (e.amount || 0), 0);
+            const totalKm = fuels.length >= 2 ? fuels[fuels.length - 1].odo - fuels[0].odo : 0;
+            const avgL100 = segments.length ? segments.reduce((s, x) => s + x.l100, 0) / segments.length : 0;
+            const tcoPerKm = totalKm > 0 ? totalSpend / totalKm : 0;
+            const fuelPerKm = totalKm > 0 ? fuelSpend / totalKm : 0;
+
+            const map = {};
+            segments.forEach(s => {
+                if (!map[s.station]) map[s.station] = { station: s.station, count: 0, l100: 0, km100zl: 0, price: 0 };
+                map[s.station].count++;
+                map[s.station].l100 += s.l100;
+                map[s.station].km100zl += s.km100zl;
+                map[s.station].price += s.price;
+            });
+            const stations = Object.values(map).map(b => ({
+                station: b.station,
+                count: b.count,
+                avgL100: b.l100 / b.count,
+                avgKm100zl: b.km100zl / b.count,
+                avgPrice: b.price / b.count,
+                tankRange: (b.l100 / b.count) > 0 ? (state.settings.tankCapacity / (b.l100 / b.count)) * 100 : 0
+            })).sort((a, b) => b.avgKm100zl - a.avgKm100zl);
+
+            return { segments, totalSpend, totalKm, avgL100, tcoPerKm, fuelPerKm, stations };
+        }
+
+        function renderAll() {
+            const m = computeMetrics();
+            const pkgTotal = state.courier.reduce((s, c) => s + c.packages, 0);
+            const courKm = state.courier.reduce((s, c) => s + c.km, 0);
+            const courRev = state.courier.reduce((s, c) => s + c.packages * c.pkgRate + c.km * c.kmRate, 0);
+            const costRate = m.tcoPerKm > 0 ? m.tcoPerKm : 0.55;
+            const courCost = courKm * costRate;
+            const courNet = courRev - courCost;
+
+            document.getElementById('kpiTco').textContent = m.tcoPerKm.toFixed(2).replace('.', ',') + ' zł';
+            document.getElementById('kpiTcoSplit').textContent = `paliwo ${m.fuelPerKm.toFixed(2)} · reszta ${Math.max(0, m.tcoPerKm - m.fuelPerKm).toFixed(2)}`;
+            document.getElementById('kpiFuel').textContent = m.avgL100.toFixed(1).replace('.', ',') + ' L/100';
+            document.getElementById('kpiSpend').textContent = Math.round(m.totalSpend) + ' zł';
+            document.getElementById('kpiKm').textContent = m.totalKm + ' km';
+            document.getElementById('kpiNet').textContent = Math.round(courNet) + ' zł';
+            document.getElementById('kpiPkg').textContent = pkgTotal + ' paczek · ' + courKm + ' km';
+
+            document.getElementById('stationsList').innerHTML = m.stations.map((s, idx) => `
+                <div class="p-3.5 rounded-2xl bg-slate-900/75 border border-slate-700/50">
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold">#${idx + 1} ${s.station}</span>
+                        <span class="pill">${s.avgKm100zl.toFixed(0)} km / 100 zł</span>
+                    </div>
+                    <div class="text-xs text-slate-400 mt-1.5">
+                        Spalanie: <b>${s.avgL100.toFixed(2)} L/100</b> · Bak ${state.settings.tankCapacity}L: <b>${s.tankRange.toFixed(0)} km</b> · ${s.avgPrice.toFixed(2)} zł/L
+                    </div>
+                </div>
+            `).join('') || '<p class="text-sm text-slate-400">Dodaj min. 2 pełne tankowania.</p>';
+
+            document.getElementById('courierSummary').innerHTML = `
+                <div class="p-3 rounded-xl bg-slate-900/75"><div class="text-xs text-slate-400">Paczki</div><div class="text-lg font-bold">${pkgTotal}</div></div>
+                <div class="p-3 rounded-xl bg-slate-900/75"><div class="text-xs text-slate-400">Przychód</div><div class="text-lg font-bold">${courRev.toFixed(0)} zł</div></div>
+                <div class="p-3 rounded-xl bg-slate-900/75"><div class="text-xs text-slate-400">Koszt TCO</div><div class="text-lg font-bold text-rose-400">${courCost.toFixed(0)} zł</div></div>
+                <div class="p-3 rounded-xl bg-slate-900/75"><div class="text-xs text-slate-400">Zysk netto</div><div class="text-lg font-bold text-emerald-400">${courNet.toFixed(0)} zł</div></div>
+            `;
+            document.getElementById('courierList').innerHTML = state.courier.slice().reverse().map(c => {
+                const rev = c.packages * c.pkgRate + c.km * c.kmRate;
+                const net = rev - c.km * costRate;
+                return `<div class="p-3 rounded-xl bg-slate-900/60 border border-slate-700/40 flex items-center justify-between gap-2">
+                    <div>
+                        <div class="font-semibold text-sm">${c.date} · ${c.packages} paczek · ${c.km} km</div>
+                        <div class="text-xs text-slate-400">${c.note || ''}</div>
+                    </div>
+                    <div class="text-right">
+                        <div class="font-bold text-emerald-400">${net.toFixed(0)} zł netto</div>
+                        <div class="text-xs text-slate-400">przychód ${rev.toFixed(0)} zł</div>
+                    </div>
+                </div>`;
+            }).join('');
+
+            renderHistory();
+            renderCharts(m);
+        }
+
+        function renderHistory() {
+            const q = (document.getElementById('searchInput').value || '').toLowerCase();
+            const stFilter = document.getElementById('stationFilter').value;
+            const stations = [...new Set(state.entries.map(e => e.station).filter(Boolean))];
+            const sel = document.getElementById('stationFilter');
+            const prev = sel.value;
+            sel.innerHTML = '<option value="">Wszystkie stacje</option>' + stations.map(s => `<option value="${s}">${s}</option>`).join('');
+            sel.value = prev;
+
+            const items = state.entries.slice().sort((a, b) => b.odo - a.odo).filter(e => {
+                if (stFilter && e.station !== stFilter) return false;
+                const hay = `${e.date} ${e.station} ${e.subcat} ${e.note}`.toLowerCase();
+                return !q || hay.includes(q);
+            });
+
+            document.getElementById('historyList').innerHTML = items.map(e => `
+                <div class="p-3 rounded-xl bg-slate-900/65 border border-slate-700/40 flex items-center justify-between gap-2">
+                    <div>
+                        <div class="font-semibold text-sm">${e.date} · ${e.odo} km ${e.station ? `<span class="pill ml-1">${e.station}</span>` : e.subcat ? `<span class="pill ml-1">${e.subcat}</span>` : ''}</div>
+                        <div class="text-xs text-slate-400">${e.type === 'fuel' ? `${e.liters} L × ${e.price} zł` : 'Koszt'} ${e.note ? '· ' + e.note : ''}</div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-bold">${e.amount.toFixed(2)} zł</span>
+                        <button class="btn h-8 px-2.5 text-xs" onclick='openEntryForm(${JSON.stringify(e)})'>Edytuj</button>
+                        <button class="btn h-8 px-2.5 text-xs text-rose-400" onclick="deleteEntry(${e.id})">×</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderCharts(m) {
+            if (chartFuel) chartFuel.destroy();
+            if (chartStations) chartStations.destroy();
+            chartFuel = new Chart(document.getElementById('chartFuel'), {
+                type: 'line',
+                data: {
+                    labels: m.segments.map(s => s.date),
+                    datasets: [{ label: 'L/100 km', data: m.segments.map(s => Number(s.l100.toFixed(2))), borderColor: '#ef4444', tension: 0.35 }]
+                },
+                options: { plugins: { legend: { labels: { color: '#cbd5e1' } } }, scales: { x: { ticks: { color: '#94a3b8' } }, y: { ticks: { color: '#94a3b8' } } } }
+            });
+            chartStations = new Chart(document.getElementById('chartStations'), {
+                type: 'bar',
+                data: {
+                    labels: m.stations.map(s => s.station),
+                    datasets: [{ label: 'km / 100 zł', data: m.stations.map(s => Math.round(s.avgKm100zl)), backgroundColor: '#dc2626', borderRadius: 8 }]
+                },
+                options: { plugins: { legend: { labels: { color: '#cbd5e1' } } }, scales: { x: { ticks: { color: '#94a3b8' } }, y: { ticks: { color: '#94a3b8' } } } }
+            });
+        }
+
+        function saveSettings() {
+            state.settings.tankCapacity = Number(document.getElementById('cfgTank').value) || 50;
+            state.settings.monthlyFixed = Number(document.getElementById('cfgFixed').value) || 0;
+            state.settings.pkgRate = Number(document.getElementById('cfgPkgRate').value) || 0;
+            state.settings.kmRate = Number(document.getElementById('cfgKmRate').value) || 0;
+            saveState();
+            showToast('Zapisano ustawienia');
+            renderAll();
+        }
+        function downloadFile(name, content, type) {
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([content], { type }));
+            a.download = name;
+            a.click();
+        }
+        function exportJSON() { downloadFile('kosztometr-backup.json', JSON.stringify(state, null, 2), 'application/json'); }
+        function exportCSV() {
+            const rows = ['data,przebieg,typ,stacja,podkategoria,litry,cena,kwota,pelny,notatka'];
+            state.entries.forEach(e => rows.push([e.date, e.odo, e.type, e.station, e.subcat, e.liters, e.price, e.amount, e.full, `"${(e.note || '').replace(/"/g, '""')}"`].join(',')));
+            downloadFile('kosztometr-wpisy.csv', rows.join('\n'), 'text/csv;charset=utf-8');
+        }
+        function resetDemo() {
+            state = structuredClone(DEMO);
+            saveState();
+            showToast('Przywrócono dane demo');
+            renderAll();
+        }
+
+        document.getElementById('cfgTank').value = state.settings.tankCapacity;
+        document.getElementById('cfgFixed').value = state.settings.monthlyFixed;
+        document.getElementById('cfgPkgRate').value = state.settings.pkgRate;
+        document.getElementById('cfgKmRate').value = state.settings.kmRate;
+        renderAll();
+    </script>
+</body>
+</html>
