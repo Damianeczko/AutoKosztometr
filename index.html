@@ -1,117 +1,100 @@
 <!DOCTYPE html>
 <html lang="pl" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Kosztometr Auta — Peugeot 206 1.1</title>
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Kosztometr" />
+    <meta name="theme-color" content="#dc2626" />
 
-    <!-- iOS / PWA Icons & Theme -->
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Kosztometr">
-    <meta name="theme-color" content="#dc2626">
-
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    fontFamily: { sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'] },
                     colors: {
-                        surface: {
-                            950: '#09090b',
-                            900: '#121215',
-                            850: '#18181c',
-                            800: '#222227',
-                        }
+                        surface: { 850: '#141923', 900: '#0f131c', 950: '#090c12' }
                     }
                 }
             }
-        }
+        };
     </script>
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            -webkit-tap-highlight-color: transparent;
-            padding-left: env(safe-area-inset-left, 0px);
-            padding-right: env(safe-area-inset-right, 0px);
+        :root {
+            --bg: #0b101b;
+            --card: #121a2b;
+            --card-2: #182238;
+            --border: rgba(148, 163, 184, 0.16);
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --accent: #ef4444;
         }
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 9999px; }
-        .dark ::-webkit-scrollbar-thumb { background: #27272a; }
-        input[type=number]::-webkit-inner-spin-button,
-        input[type=number]::-webkit-outer-spin-button {
-            -webkit-appearance: none;
+        * { box-sizing: border-box; }
+        html, body {
             margin: 0;
+            padding: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+            -webkit-font-smoothing: antialiased;
         }
-        input[type=number] { -moz-appearance: textfield; }
-        .pb-safe { padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
-
-        /* Wyrównanie wszystkich pól formularzy (również iOS Safari) */
+        .app-shell {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: calc(20px + env(safe-area-inset-top, 0px)) 20px calc(104px + env(safe-area-inset-bottom, 0px));
+        }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+        }
+        .form-grid-2,
+        .grid-2-safe {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+        .form-grid-2 > *,
+        .grid-2-safe > * { min-width: 0; }
+        label.field-label,
+        label.form-label {
+            display: block;
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
         input[type="text"],
         input[type="number"],
         input[type="date"],
-        select {
-            height: 44px;
-            min-height: 44px;
-            max-height: 44px;
+        select,
+        textarea {
             width: 100%;
-            box-sizing: border-box;
+            min-height: 46px;
+            padding: 11px 16px !important;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--card-2);
+            color: var(--text);
+            font-size: 15px;
+            line-height: 1.35;
             -webkit-appearance: none;
             appearance: none;
-            padding: 0 12px;
-            line-height: 44px;
-            border-radius: 0.75rem;
-            font-size: 0.875rem;
+            outline: none;
         }
         select {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-            background-repeat: no-repeat;
-            background-position: right 10px center;
-            background-size: 16px;
-            padding-right: 32px;
+            padding-right: 36px !important;
+            text-overflow: ellipsis;
         }
-        input[type="date"]::-webkit-date-and-time-value {
-            text-align: left;
-            height: 44px;
-            line-height: 44px;
-        }
-        input[type="date"]::-webkit-calendar-picker-indicator {
-            filter: invert(0.6);
-            cursor: pointer;
-            margin-left: 4px;
-        }
-        .form-grid-2 {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px;
-        }
-        .form-grid-2 > * { min-width: 0; }
-        .form-label {
-            display: block;
-            margin-bottom: 6px;
-            font-size: 0.78rem;
-            font-weight: 500;
-            line-height: 1.2;
-        }
-        @media (max-width: 360px) {
-            .form-grid-2 { grid-template-columns: 1fr; }
-        }
-        /* Pole wyszukiwania z lupą bez nachodzenia */
+        textarea { min-height: 92px; padding: 12px 16px !important; resize: vertical; }
+        input:focus, select:focus, textarea:focus { border-color: #ef4444; }
+
         .search-wrapper {
             position: relative;
             display: flex;
@@ -119,968 +102,682 @@
         }
         .search-icon {
             position: absolute;
-            left: 12px;
-            top: 50%;
-            transform: translateY(-50%);
+            left: 16px;
             width: 18px;
             height: 18px;
-            pointer-events: none;
             color: #94a3b8;
+            pointer-events: none;
             z-index: 2;
         }
         .search-input {
-            padding-left: 42px !important;
-            padding-right: 14px;
-            height: 44px;
-            box-sizing: border-box;
+            padding-left: 46px !important;
+            padding-right: 16px !important;
         }
+        .btn {
+            min-height: 44px;
+            padding: 10px 18px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--card-2);
+            color: #f8fafc;
+            font-weight: 600;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: #dc2626;
+            border-color: #ef4444;
+            color: #fff;
+        }
+        .bottom-nav {
+            position: fixed;
+            left: 0; right: 0; bottom: 0;
+            background: rgba(9, 12, 18, 0.94);
+            backdrop-filter: blur(14px);
+            border-top: 1px solid var(--border);
+            padding: 8px calc(10px + env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) calc(10px + env(safe-area-inset-left, 0px));
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 6px;
+            z-index: 40;
+        }
+        .bottom-nav button {
+            background: transparent;
+            border: 0;
+            color: #94a3b8;
+            font-size: 11px;
+            font-weight: 600;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            padding: 6px 2px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+        .bottom-nav button.active {
+            color: #fff;
+            background: rgba(220, 38, 38, 0.24);
+        }
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            background: rgba(148, 163, 184, 0.16);
+            color: #e2e8f0;
+        }
+        .toast {
+            position: fixed;
+            top: calc(16px + env(safe-area-inset-top, 0px));
+            left: 50%;
+            transform: translateX(-50%);
+            background: #18181b;
+            border: 1px solid rgba(255,255,255,0.16);
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            z-index: 60;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+        .toast.show { opacity: 1; }
     </style>
 </head>
-<body class="bg-zinc-100 text-zinc-900 dark:bg-surface-950 dark:text-zinc-100 min-h-screen flex flex-col pb-24 lg:pb-8 transition-colors duration-200">
+<body>
+    <div id="toast" class="toast"></div>
 
-    <!-- Toast Notifications -->
-    <div id="toastContainer" class="fixed top-4 right-4 left-4 md:left-auto md:w-80 z-50 flex flex-col gap-2 pointer-events-none" style="top: calc(16px + env(safe-area-inset-top, 0px));"></div>
-
-    <!-- Custom Confirm Modal -->
-    <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-        <div class="bg-white dark:bg-surface-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl max-w-sm w-full p-6 shadow-2xl">
-            <h3 id="confirmTitle" class="text-lg font-bold mb-2">Potwierdź akcję</h3>
-            <p id="confirmMessage" class="text-sm text-zinc-600 dark:text-zinc-400 mb-6"></p>
-            <div class="flex gap-3 justify-end">
-                <button id="confirmCancel" class="px-4 py-2.5 rounded-xl text-sm font-medium bg-zinc-200 dark:bg-surface-800 hover:bg-zinc-300 dark:hover:bg-zinc-700 transition">Anuluj</button>
-                <button id="confirmOk" class="px-4 py-2.5 rounded-xl text-sm font-medium bg-red-600 text-white hover:bg-red-700 transition">Potwierdź</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Top Header with iOS notch/Dynamic Island safe area -->
-    <header class="sticky top-0 z-30 bg-white/85 dark:bg-surface-950/85 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800/80" style="padding-top: env(safe-area-inset-top, 0px);">
-        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-3 min-w-0">
-                <div class="w-10 h-10 shrink-0 rounded-xl bg-red-500/15 border border-red-500/35 flex items-center justify-center text-red-500 overflow-hidden">
-                    <img src="apple-touch-icon.png" alt="206" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" class="w-full h-full object-cover">
-                    <i data-lucide="car-front" class="w-5 h-5 hidden"></i>
-                </div>
-                <div class="min-w-0">
-                    <h1 id="headerCarName" class="font-bold text-sm sm:text-base leading-tight truncate">Peugeot 206 1.1 (1999)</h1>
-                    <p id="headerOdometer" class="text-xs text-zinc-500 dark:text-zinc-400 font-medium">241 510 km</p>
-                </div>
-            </div>
-
-            <!-- Desktop Navigation -->
-            <nav class="hidden lg:flex items-center gap-1 bg-zinc-100 dark:bg-surface-900 p-1 rounded-xl border border-zinc-200 dark:border-zinc-800">
-                <button onclick="switchTab('dashboard')" data-nav="dashboard" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">Pulpit</button>
-                <button onclick="openEntryModal()" data-nav="entry-form" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">+ Dodaj wpis</button>
-                <button onclick="switchTab('courier')" data-nav="courier" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">Paczki / km</button>
-                <button onclick="switchTab('history')" data-nav="history" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">Historia</button>
-                <button onclick="switchTab('calculator')" data-nav="calculator" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">Kalkulator</button>
-                <button onclick="switchTab('settings')" data-nav="settings" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">Ustawienia</button>
-            </nav>
-
-            <div class="flex items-center gap-2 shrink-0">
-                <button onclick="toggleTheme()" class="p-2.5 rounded-xl bg-zinc-200/70 dark:bg-surface-900 hover:bg-zinc-300 dark:hover:bg-surface-800 border border-zinc-300 dark:border-zinc-800 transition" title="Zmień motyw">
-                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
-                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-zinc-700"></i>
-                </button>
-                <button onclick="openEntryModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-xs sm:text-sm shadow-lg shadow-amber-500/20 transition active:scale-95">
-                    <i data-lucide="plus" class="w-4 h-4 stroke-[2.5]"></i>
-                    <span class="hidden sm:inline">Dodaj wpis</span>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <!-- Main Content -->
-    <main class="max-w-6xl w-full mx-auto px-4 pt-5 flex-1">
-
-        <!-- VIEW 1: DASHBOARD -->
-        <section id="view-dashboard" class="space-y-5">
-            <div class="flex items-center justify-between flex-wrap gap-3">
-                <h2 class="text-lg font-bold tracking-tight">Podsumowanie kosztów</h2>
-                <div class="flex bg-zinc-200/80 dark:bg-surface-900 p-1 rounded-xl border border-zinc-300 dark:border-zinc-800 text-xs font-medium">
-                    <button onclick="setPeriod('all')" data-period="all" class="period-btn px-3 py-1.5 rounded-lg transition">Wszystko</button>
-                    <button onclick="setPeriod('year')" data-period="year" class="period-btn px-3 py-1.5 rounded-lg transition">Ten rok</button>
-                    <button onclick="setPeriod('90d')" data-period="90d" class="period-btn px-3 py-1.5 rounded-lg transition">90 dni</button>
-                    <button onclick="setPeriod('month')" data-period="month" class="period-btn px-3 py-1.5 rounded-lg transition">Miesiąc</button>
-                </div>
-            </div>
-
-            <!-- KPI Cards -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                <div class="col-span-2 sm:col-span-1 bg-white dark:bg-surface-900 border border-amber-500/35 rounded-2xl p-4 sm:p-5 relative overflow-hidden shadow-sm">
-                    <div class="flex items-center justify-between text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-2">
-                        <span>Faktyczny koszt 1 km (TCO)</span>
-                        <i data-lucide="gauge" class="w-4 h-4 text-amber-500"></i>
-                    </div>
-                    <div id="kpiTcoPerKm" class="text-2xl sm:text-3xl font-extrabold text-amber-500 tracking-tight">0,00 zł</div>
-                    <div class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-zinc-500 dark:text-zinc-400">
-                        <span>Paliwo: <strong id="kpiFuelPerKm" class="text-zinc-700 dark:text-zinc-200">0,00 zł</strong></span>
-                        <span>Reszta: <strong id="kpiOtherPerKm" class="text-zinc-700 dark:text-zinc-200">0,00 zł</strong></span>
-                    </div>
-                </div>
-
-                <div class="bg-white dark:bg-surface-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-sm">
-                    <div class="flex items-center justify-between text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-2">
-                        <span>Średnie spalanie</span>
-                        <i data-lucide="fuel" class="w-4 h-4 text-emerald-500"></i>
-                    </div>
-                    <div id="kpiAvgConsumption" class="text-2xl sm:text-3xl font-extrabold tracking-tight">0,00 <span class="text-sm font-semibold text-zinc-400">l</span></div>
-                    <div class="mt-2 text-[11px] text-zinc-500 dark:text-zinc-400">
-                        Śr. cena: <strong id="kpiAvgPrice" class="text-zinc-700 dark:text-zinc-200">0,00 zł/l</strong>
-                    </div>
-                </div>
-
-                <div class="bg-white dark:bg-surface-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-sm">
-                    <div class="flex items-center justify-between text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-2">
-                        <span>Łączne wydatki</span>
-                        <i data-lucide="wallet" class="w-4 h-4 text-blue-500"></i>
-                    </div>
-                    <div id="kpiTotalCost" class="text-2xl sm:text-3xl font-extrabold tracking-tight">0,00 zł</div>
-                    <div class="mt-2 text-[11px] text-zinc-500 dark:text-zinc-400">
-                        Śr. miesięcznie: <strong id="kpiMonthlyAvg" class="text-zinc-700 dark:text-zinc-200">0,00 zł</strong>
-                    </div>
-                </div>
-
-                <div class="col-span-2 sm:col-span-1 bg-white dark:bg-surface-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-sm">
-                    <div class="flex items-center justify-between text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-2">
-                        <span>Łączny dystans</span>
-                        <i data-lucide="route" class="w-4 h-4 text-purple-500"></i>
-                    </div>
-                    <div id="kpiTotalDistance" class="text-2xl sm:text-3xl font-extrabold tracking-tight">0 km</div>
-                    <div class="mt-2 text-[11px] text-zinc-500 dark:text-zinc-400">
-                        Liczba wpisów: <strong id="kpiEntryCount" class="text-zinc-700 dark:text-zinc-200">0</strong>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 4 Main Charts -->
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-                <div class="lg:col-span-2 bg-white dark:bg-surface-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-sm">
-                    <h3 class="text-sm font-bold mb-4 flex items-center gap-2">
-                        <i data-lucide="trending-up" class="w-4 h-4 text-amber-500"></i>
-                        Koszt przejechania 1 km w czasie (PLN/km)
-                    </h3>
-                    <div class="relative h-60 w-full"><canvas id="chartCostPerKm"></canvas></div>
-                </div>
-
-                <div class="bg-white dark:bg-surface-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-sm">
-                    <h3 class="text-sm font-bold mb-4 flex items-center gap-2">
-                        <i data-lucide="pie-chart" class="w-4 h-4 text-blue-500"></i>
-                        Struktura kosztów
-                    </h3>
-                    <div class="relative h-60 w-full flex items-center justify-center"><canvas id="chartCategories"></canvas></div>
-                </div>
-
-                <div class="lg:col-span-2 bg-white dark:bg-surface-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-sm">
-                    <h3 class="text-sm font-bold mb-4 flex items-center gap-2">
-                        <i data-lucide="bar-chart-3" class="w-4 h-4 text-purple-500"></i>
-                        Miesięczne wydatki wg kategorii (PLN)
-                    </h3>
-                    <div class="relative h-64 w-full"><canvas id="chartMonthly"></canvas></div>
-                </div>
-
-                <div class="bg-white dark:bg-surface-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-sm">
-                    <h3 class="text-sm font-bold mb-4 flex items-center gap-2">
-                        <i data-lucide="flame" class="w-4 h-4 text-emerald-500"></i>
-                        Spalanie (l/100 km) i cena paliwa
-                    </h3>
-                    <div class="relative h-64 w-full"><canvas id="chartFuel"></canvas></div>
-                </div>
-            </div>
-
-            <!-- Station Comparison -->
-            <div class="bg-white dark:bg-surface-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+    <div class="app-shell">
+        <header class="flex items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-3">
+                <img src="apple-touch-icon.png" alt="Peugeot 206" onerror="this.style.display='none'" class="w-11 h-11 rounded-xl border border-white/15 object-cover" />
                 <div>
-                    <h3 class="text-sm font-bold flex items-center gap-2">
-                        <i data-lucide="map-pin" class="w-4 h-4 text-amber-500"></i>
-                        Porównanie stacji paliw (<span id="stationTankLabel">bak 50 L</span>)
-                    </h3>
-                    <p class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">Obliczane wyłącznie z tankowań do pełna — realny zasięg na 100 zł oraz przewidywany zasięg na pełnym baku.</p>
-                </div>
-                <div id="stationEmptyMsg" class="hidden text-center py-8 text-xs text-zinc-500">
-                    Dodaj minimum 2 tankowania do pełna, aby zobaczyć ranking stacji paliw.
-                </div>
-                <div id="stationContent" class="grid grid-cols-1 lg:grid-cols-5 gap-4 items-start">
-                    <div class="lg:col-span-3 relative h-64 w-full"><canvas id="chartStations"></canvas></div>
-                    <div id="stationCards" class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5 max-h-64 overflow-y-auto pr-1"></div>
+                    <h1 class="text-lg font-bold leading-tight">Kosztometr Auta</h1>
+                    <p class="text-xs text-slate-400">Peugeot 206 1.1 (1999) · Tarnobrzeg</p>
                 </div>
             </div>
-        </section>
-
-        <!-- VIEW 2: COURIER / PACKAGES -->
-        <section id="view-courier" class="hidden space-y-5">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                    <h2 class="text-lg font-bold tracking-tight flex items-center gap-2">
-                        <i data-lucide="package" class="w-5 h-5 text-amber-500"></i>
-                        Paczki / Kilometrówka
-                    </h2>
-                    <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Rozliczanie wieczornych tras kurierskich z uwzględnieniem realnego kosztu 1 km (TCO) auta.</p>
-                </div>
-                <div class="flex items-center gap-2">
-                    <select id="courierPeriodFilter" onchange="renderCourier()" class="px-3 py-2 text-xs font-semibold rounded-xl bg-white dark:bg-surface-900 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:border-amber-500">
-                        <option value="all">Wszystkie miesiące</option>
-                    </select>
-                    <button onclick="openCourierModal()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs shadow-lg shadow-emerald-500/20 transition active:scale-95">
-                        <i data-lucide="plus" class="w-4 h-4"></i> Dodaj trasę
-                    </button>
-                </div>
+            <div class="hidden sm:flex items-center gap-2">
+                <button class="btn" onclick="switchView('dashboard')">Pulpit</button>
+                <button class="btn" onclick="switchView('stations')">Stacje</button>
+                <button class="btn" onclick="switchView('courier')">Paczki</button>
+                <button class="btn" onclick="switchView('history')">Historia</button>
+                <button class="btn btn-primary" onclick="openEntryForm()">+ Dodaj wpis</button>
             </div>
+        </header>
 
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                <div class="bg-white dark:bg-surface-900 border border-emerald-500/30 rounded-2xl p-4 shadow-sm">
-                    <div class="text-xs text-zinc-500 dark:text-zinc-400 font-medium mb-1">Czysty zysk na rękę</div>
-                    <div id="ckpiNetProfit" class="text-2xl font-extrabold text-emerald-500">0,00 zł</div>
-                    <div class="text-[11px] text-zinc-400 mt-1">Na paczkę: <strong id="ckpiNetPerPkg" class="text-zinc-200">0,00 zł</strong></div>
+        <!-- PULPIT -->
+        <section id="view-dashboard" class="space-y-4">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                <div class="card">
+                    <div class="text-xs text-slate-400">Faktyczny koszt 1 km</div>
+                    <div id="kpiTco" class="text-2xl font-extrabold mt-1">0,00 zł</div>
+                    <div id="kpiTcoSplit" class="text-xs text-slate-400 mt-1">paliwo + serwis</div>
                 </div>
-                <div class="bg-white dark:bg-surface-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 shadow-sm">
-                    <div class="text-xs text-zinc-500 dark:text-zinc-400 font-medium mb-1">Łączny przychód</div>
-                    <div id="ckpiRevenue" class="text-2xl font-extrabold">0,00 zł</div>
-                    <div id="ckpiRevBreakdown" class="text-[11px] text-zinc-400 mt-1">Paczki + km</div>
+                <div class="card">
+                    <div class="text-xs text-slate-400">Średnie spalanie</div>
+                    <div id="kpiFuel" class="text-2xl font-extrabold mt-1">0,0 L/100</div>
+                    <div class="text-xs text-slate-400 mt-1">metoda „do pełna”</div>
                 </div>
-                <div class="bg-white dark:bg-surface-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 shadow-sm">
-                    <div class="text-xs text-zinc-500 dark:text-zinc-400 font-medium mb-1">Realny koszt tras (TCO)</div>
-                    <div id="ckpiCost" class="text-2xl font-extrabold text-amber-500">0,00 zł</div>
-                    <div id="ckpiFuelCostOnly" class="text-[11px] text-zinc-400 mt-1">Samo paliwo: 0,00 zł</div>
+                <div class="card">
+                    <div class="text-xs text-slate-400">Łączne wydatki</div>
+                    <div id="kpiSpend" class="text-2xl font-extrabold mt-1">0 zł</div>
+                    <div id="kpiKm" class="text-xs text-slate-400 mt-1">0 km</div>
                 </div>
-                <div class="bg-white dark:bg-surface-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 shadow-sm">
-                    <div class="text-xs text-zinc-500 dark:text-zinc-400 font-medium mb-1">Rozwiedzione paczki</div>
-                    <div id="ckpiPackages" class="text-2xl font-extrabold">0 szt.</div>
-                    <div id="ckpiDistance" class="text-[11px] text-zinc-400 mt-1">0 km • 0 tras</div>
+                <div class="card">
+                    <div class="text-xs text-slate-400">Zysk netto (paczki)</div>
+                    <div id="kpiNet" class="text-2xl font-extrabold mt-1 text-emerald-400">0 zł</div>
+                    <div id="kpiPkg" class="text-xs text-slate-400 mt-1">0 paczek</div>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                <div class="bg-white dark:bg-surface-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-sm">
-                    <h3 class="text-sm font-bold mb-4 flex items-center gap-2">
-                        <i data-lucide="banknote" class="w-4 h-4 text-emerald-500"></i>
-                        Miesięczny przychód vs realny koszt trasy (TCO)
-                    </h3>
-                    <div class="relative h-60 w-full"><canvas id="chartCourierFin"></canvas></div>
+                <div class="card">
+                    <h2 class="text-sm font-bold mb-3">Spalanie (L/100 km) i cena paliwa</h2>
+                    <canvas id="chartFuel" height="190"></canvas>
                 </div>
-                <div class="bg-white dark:bg-surface-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-sm">
-                    <h3 class="text-sm font-bold mb-4 flex items-center gap-2">
-                        <i data-lucide="packages" class="w-4 h-4 text-amber-500"></i>
-                        Liczba rozwiedzionych paczek (wg miesięcy)
-                    </h3>
-                    <div class="relative h-60 w-full"><canvas id="chartCourierPkg"></canvas></div>
+                <div class="card">
+                    <h2 class="text-sm font-bold mb-3">Porównanie stacji — zasięg na 100 zł (km)</h2>
+                    <canvas id="chartStations" height="190"></canvas>
                 </div>
-            </div>
-
-            <div class="space-y-2.5">
-                <h3 class="text-sm font-bold">Zapisane trasy kurierskie</h3>
-                <div id="courierList" class="space-y-2.5"></div>
             </div>
         </section>
 
-        <!-- VIEW 3: HISTORY -->
+        <!-- STACJE -->
+        <section id="view-stations" class="hidden space-y-4">
+            <div class="card">
+                <h2 class="text-base font-bold mb-1">Ranking stacji paliw</h2>
+                <p class="text-xs text-slate-400 mb-3">Zasięg na 100 zł, spalanie L/100 km oraz orientacyjny zasięg na pełnym baku.</p>
+                <div id="stationsList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            </div>
+        </section>
+
+        <!-- PACZKI / KILOMETRÓWKA -->
+        <section id="view-courier" class="hidden space-y-4">
+            <div class="card">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <div>
+                        <h2 class="text-base font-bold">Paczki i kilometrówka</h2>
+                        <p class="text-xs text-slate-400">Przychód z paczek + kilometrówka minus realne TCO/km.</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="openCourierForm()">+ Trasa</button>
+                </div>
+                <div id="courierSummary" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4"></div>
+                <div id="courierList" class="space-y-2"></div>
+            </div>
+        </section>
+
+        <!-- HISTORIA -->
         <section id="view-history" class="hidden space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <h2 class="text-lg font-bold tracking-tight">Dziennik tankowań i wydatków</h2>
+            <div class="card space-y-3">
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                    <div class="search-wrapper flex-1">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input id="searchInput" type="text" class="search-input" placeholder="Szukaj stacji, notatki, kategorii..." oninput="renderHistory()" />
+                    </div>
+                    <select id="stationFilter" class="sm:w-52" onchange="renderHistory()">
+                        <option value="">Wszystkie stacje</option>
+                    </select>
+                </div>
+                <div id="historyList" class="space-y-2"></div>
+            </div>
+        </section>
+
+        <!-- USTAWIENIA -->
+        <section id="view-settings" class="hidden space-y-4">
+            <div class="card space-y-4">
+                <h2 class="text-base font-bold">Ustawienia i kopia zapasowa</h2>
+                <div class="grid-2-safe">
+                    <div>
+                        <label class="form-label">Pojemność baku (L)</label>
+                        <input id="cfgTank" type="number" step="1" value="50" />
+                    </div>
+                    <div>
+                        <label class="form-label">Koszt stały / mies. (zł)</label>
+                        <input id="cfgFixed" type="number" step="10" value="180" />
+                    </div>
+                    <div>
+                        <label class="form-label">Stawka za paczkę (zł)</label>
+                        <input id="cfgPkgRate" type="number" step="0.1" value="3.5" />
+                    </div>
+                    <div>
+                        <label class="form-label">Kilometrówka / km (zł)</label>
+                        <input id="cfgKmRate" type="number" step="0.05" value="0.9" />
+                    </div>
+                </div>
                 <div class="flex flex-wrap gap-2">
-                    <div class="search-wrapper flex-1 sm:w-56">
-                        <i data-lucide="search" class="search-icon"></i>
-                        <input id="searchInput" oninput="renderHistory()" type="text" placeholder="Szukaj w notatkach..." class="search-input w-full text-sm rounded-xl bg-white dark:bg-surface-900 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:border-amber-500">
-                    </div>
-                    <select id="categoryFilter" onchange="renderHistory()" class="px-3 py-2 text-sm rounded-xl bg-white dark:bg-surface-900 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:border-amber-500">
-                        <option value="all">Wszystkie typy</option>
-                        <option value="fuel">Tankowanie</option>
-                        <option value="service">Serwis / Naprawa</option>
-                        <option value="fees">Ubezp. / Przegląd</option>
-                        <option value="other">Inne / Myjnia</option>
-                    </select>
-                    <select id="stationFilter" onchange="renderHistory()" class="px-3 py-2 text-sm rounded-xl bg-white dark:bg-surface-900 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:border-amber-500">
-                        <option value="all">Wszystkie stacje</option>
-                    </select>
-                </div>
-            </div>
-            <div id="historyList" class="space-y-3"></div>
-        </section>
-
-        <!-- VIEW 4: CALCULATOR -->
-        <section id="view-calculator" class="hidden space-y-5">
-            <div>
-                <h2 class="text-lg font-bold tracking-tight">Kalkulator trasy</h2>
-                <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Oblicz realny koszt przejazdu na podstawie danych z Twojego Peugeota (TCO).</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="bg-white dark:bg-surface-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5 space-y-4 shadow-sm">
-                    <div>
-                        <label class="block text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-1.5">Długość trasy (km)</label>
-                        <input id="calcDistance" oninput="updateCalculator()" type="number" step="0.1" value="35" class="w-full px-4 py-3 rounded-xl text-lg font-bold bg-zinc-100 dark:bg-surface-850 border border-zinc-300 dark:border-zinc-700 focus:outline-none focus:border-amber-500">
-                        <div class="flex flex-wrap gap-2 mt-2">
-                            <button onclick="setCalcDist(10)" class="px-2.5 py-1 text-xs rounded-lg bg-zinc-200 dark:bg-surface-800 hover:bg-amber-500/20 hover:text-amber-500 transition">10 km</button>
-                            <button onclick="setCalcDist(25)" class="px-2.5 py-1 text-xs rounded-lg bg-zinc-200 dark:bg-surface-800 hover:bg-amber-500/20 hover:text-amber-500 transition">25 km</button>
-                            <button onclick="setCalcDist(50)" class="px-2.5 py-1 text-xs rounded-lg bg-zinc-200 dark:bg-surface-800 hover:bg-amber-500/20 hover:text-amber-500 transition">50 km</button>
-                            <button onclick="setCalcDist(100)" class="px-2.5 py-1 text-xs rounded-lg bg-zinc-200 dark:bg-surface-800 hover:bg-amber-500/20 hover:text-amber-500 transition">100 km</button>
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-1.5">Wynagrodzenie / przychód za trasę (PLN) — opcjonalnie</label>
-                        <input id="calcRevenue" oninput="updateCalculator()" type="number" step="0.01" placeholder="np. 95.00" class="w-full px-4 py-3 rounded-xl text-lg font-bold bg-zinc-100 dark:bg-surface-850 border border-zinc-300 dark:border-zinc-700 focus:outline-none focus:border-emerald-500">
-                    </div>
-                </div>
-                <div class="space-y-3">
-                    <div class="bg-white dark:bg-surface-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5 shadow-sm flex items-center justify-between">
-                        <div>
-                            <div class="text-xs text-zinc-500 dark:text-zinc-400 font-medium">Szacowany koszt samego paliwa</div>
-                            <div id="calcFuelLiters" class="text-xs text-zinc-400 mt-0.5">0,00 l</div>
-                        </div>
-                        <div id="calcFuelCost" class="text-2xl font-extrabold text-emerald-500">0,00 zł</div>
-                    </div>
-                    <div class="bg-white dark:bg-surface-900 border border-amber-500/40 rounded-2xl p-5 shadow-sm flex items-center justify-between">
-                        <div>
-                            <div class="text-xs text-zinc-500 dark:text-zinc-400 font-medium">Faktyczny koszt trasy (TCO)</div>
-                            <div class="text-[11px] text-zinc-400 mt-0.5">Paliwo + serwis + ubezp. / km</div>
-                        </div>
-                        <div id="calcTotalCost" class="text-2xl font-extrabold text-amber-500">0,00 zł</div>
-                    </div>
-                    <div id="calcProfitCard" class="hidden bg-white dark:bg-surface-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5 shadow-sm">
-                        <div class="flex items-center justify-between">
-                            <div>
-                                <div class="text-xs text-zinc-500 dark:text-zinc-400 font-medium">Zysk netto (po TCO)</div>
-                                <div id="calcProfitFuelOnly" class="text-[11px] text-zinc-400 mt-0.5">Po samym paliwie: 0,00 zł</div>
-                            </div>
-                            <div id="calcProfitNet" class="text-2xl font-extrabold">0,00 zł</div>
-                        </div>
-                    </div>
+                    <button class="btn btn-primary" onclick="saveSettings()">Zapisz ustawienia</button>
+                    <button class="btn" onclick="exportJSON()">Eksport JSON</button>
+                    <button class="btn" onclick="exportCSV()">Eksport CSV</button>
+                    <button class="btn" onclick="resetDemo()">Dane demo</button>
                 </div>
             </div>
         </section>
 
-        <!-- VIEW 5: SETTINGS & BACKUP -->
-        <section id="view-settings" class="hidden space-y-5">
-            <h2 class="text-lg font-bold tracking-tight">Ustawienia i kopia zapasowa</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="bg-white dark:bg-surface-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5 space-y-3.5 shadow-sm">
-                    <h3 class="text-sm font-bold flex items-center gap-2"><i data-lucide="sliders" class="w-4 h-4 text-amber-500"></i> Pojazd i stawki domyślne</h3>
+        <!-- PEŁNOEKRANOWY FORMULARZ WPISU -->
+        <section id="view-entry-form" class="hidden space-y-4">
+            <div class="card space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 id="entryFormTitle" class="text-base font-bold">Nowy wpis</h2>
+                    <button class="btn" onclick="switchView('dashboard')">← Powrót</button>
+                </div>
+                <input type="hidden" id="entryId" />
+                <div class="grid-2-safe">
                     <div>
-                        <label class="block text-xs text-zinc-500 dark:text-zinc-400 mb-1">Nazwa / Model</label>
-                        <input id="settingCarName" type="text" class="bg-zinc-100 dark:bg-surface-850 border border-zinc-300 dark:border-zinc-700">
+                        <label class="form-label">Data</label>
+                        <input id="entryDate" type="date" />
                     </div>
-                    <div class="form-grid-2">
-                        <div>
-                            <label class="block text-xs text-zinc-500 dark:text-zinc-400 mb-1">Przebieg początkowy (km)</label>
-                            <input id="settingInitialOdo" type="number" class="bg-zinc-100 dark:bg-surface-850 border border-zinc-300 dark:border-zinc-700">
-                        </div>
-                        <div>
-                            <label class="block text-xs text-zinc-500 dark:text-zinc-400 mb-1">Pojemność baku (L)</label>
-                            <input id="settingTankCap" type="number" step="1" class="bg-zinc-100 dark:bg-surface-850 border border-zinc-300 dark:border-zinc-700">
-                        </div>
-                    </div>
-                    <div class="form-grid-2">
-                        <div>
-                            <label class="block text-xs text-zinc-500 dark:text-zinc-400 mb-1">Stawka / paczka (zł)</label>
-                            <input id="settingRatePkg" type="number" step="0.1" class="bg-zinc-100 dark:bg-surface-850 border border-zinc-300 dark:border-zinc-700">
-                        </div>
-                        <div>
-                            <label class="block text-xs text-zinc-500 dark:text-zinc-400 mb-1">Kilometrówka (zł/km)</label>
-                            <input id="settingRateKm" type="number" step="0.01" class="bg-zinc-100 dark:bg-surface-850 border border-zinc-300 dark:border-zinc-700">
-                        </div>
-                    </div>
-                    <button onclick="saveSettings()" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm transition">Zapisz ustawienia</button>
-                </div>
-
-                <div class="bg-white dark:bg-surface-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5 space-y-3 shadow-sm">
-                    <h3 class="text-sm font-bold flex items-center gap-2 mb-1"><i data-lucide="database" class="w-4 h-4 text-blue-500"></i> Kopia zapasowa</h3>
-                    <div class="grid grid-cols-2 gap-2.5">
-                        <button onclick="exportJSON()" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-zinc-200 dark:bg-surface-800 text-xs font-semibold"><i data-lucide="download" class="w-4 h-4"></i> Eksport JSON</button>
-                        <label class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-zinc-200 dark:bg-surface-800 text-xs font-semibold cursor-pointer"><i data-lucide="upload" class="w-4 h-4"></i> Import JSON <input type="file" accept=".json" onchange="importJSON(event)" class="hidden"></label>
-                        <button onclick="exportCSV()" class="col-span-2 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-blue-500/15 text-blue-400 border border-blue-500/30 text-xs font-semibold"><i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Eksport wydatków CSV</button>
-                        <button onclick="exportCourierCSV()" class="col-span-2 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-xs font-semibold"><i data-lucide="package-check" class="w-4 h-4"></i> Eksport tras CSV</button>
-                    </div>
-                    <div class="pt-3 mt-3 border-t border-zinc-200 dark:border-zinc-800 flex flex-col gap-2">
-                        <button onclick="loadDemoDataConfirm()" class="w-full py-2.5 rounded-xl bg-zinc-100 dark:bg-surface-850 border border-zinc-300 dark:border-zinc-700 text-xs font-medium">Przywróć dane demo</button>
-                        <button onclick="clearAllDataConfirm()" class="w-full py-2.5 rounded-xl bg-red-500/10 text-red-500 border border-red-500/20 text-xs font-bold">Wyczyść dane demo / Resetuj</button>
+                    <div>
+                        <label class="form-label">Przebieg (km)</label>
+                        <input id="entryOdo" type="number" step="1" placeholder="np. 241900" />
                     </div>
                 </div>
-            </div>
-        </section>
-
-        <!-- VIEW 6: FULLSCREEN ENTRY FORM -->
-        <section id="view-entry-form" class="hidden space-y-4 max-w-2xl mx-auto pb-8">
-            <div class="flex items-center justify-between gap-3">
-                <button type="button" onclick="cancelEntryForm()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white dark:bg-surface-900 border border-zinc-200 dark:border-zinc-800 text-xs font-semibold"><i data-lucide="arrow-left" class="w-4 h-4"></i> Powrót</button>
-                <h2 id="modalTitle" class="font-bold text-base sm:text-lg">Nowy wpis</h2>
-                <div class="w-16"></div>
-            </div>
-            <div class="bg-white dark:bg-surface-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-6 shadow-sm">
-                <form id="entryForm" onsubmit="saveEntry(event)" class="space-y-4">
-                    <input type="hidden" id="entryId">
-                    <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-between gap-3">
-                        <div class="min-w-0">
-                            <div class="text-xs font-bold text-amber-500 flex items-center gap-1.5"><i data-lucide="sparkles" class="w-4 h-4"></i> Skaner zdjęć AI</div>
-                            <p class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">Wrzuć zdjęcie paragonu, dystrybutora lub licznika km.</p>
-                        </div>
-                        <label id="scanBtn" class="shrink-0 cursor-pointer flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500 text-zinc-950 font-bold text-xs">
-                            <i data-lucide="camera" class="w-4 h-4"></i><span>Skanuj</span>
-                            <input type="file" accept="image/*" capture="environment" onchange="handleImageScan(event)" class="hidden">
-                        </label>
-                    </div>
-                    <div id="scanLoader" class="hidden items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-zinc-100 dark:bg-surface-850 text-xs font-medium text-amber-500">
-                        <i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Analizuję zdjęcie przez Gemini AI...</span>
-                    </div>
-                    <div class="grid grid-cols-4 gap-1.5 bg-zinc-100 dark:bg-surface-950 p-1 rounded-xl border border-zinc-200 dark:border-zinc-800">
-                        <button type="button" onclick="setFormCategory('fuel')" data-fcat="fuel" class="fcat-btn py-2 rounded-lg text-xs font-semibold">Paliwo</button>
-                        <button type="button" onclick="setFormCategory('service')" data-fcat="service" class="fcat-btn py-2 rounded-lg text-xs font-semibold">Serwis</button>
-                        <button type="button" onclick="setFormCategory('fees')" data-fcat="fees" class="fcat-btn py-2 rounded-lg text-xs font-semibold">Opłaty</button>
-                        <button type="button" onclick="setFormCategory('other')" data-fcat="other" class="fcat-btn py-2 rounded-lg text-xs font-semibold">Inne</button>
-                    </div>
-                    <div class="form-grid-2">
-                        <div><label class="form-label text-zinc-500">Data</label><input id="entryDate" type="date" required class="bg-zinc-100 dark:bg-surface-850 border border-zinc-300 dark:border-zinc-700"></div>
-                        <div><label class="form-label text-zinc-500">Przebieg (km)</label><input id="entryOdo" type="number" required oninput="updateOdoHint()" class="font-semibold bg-zinc-100 dark:bg-surface-850 border border-zinc-300 dark:border-zinc-700"><div id="odoHint" class="text-[11px] text-amber-500 mt-1"></div></div>
-                    </div>
-                    <div id="fuelFields" class="space-y-3 p-3.5 rounded-xl bg-emerald-500/5 border border-emerald-500/20">
-                        <div>
-                            <label class="form-label text-zinc-500">Stacja paliw</label>
-                            <div class="flex flex-wrap gap-1.5 mb-2">
-                                <button type="button" onclick="selectStation('Orlen')" data-st="Orlen" class="st-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border">Orlen</button>
-                                <button type="button" onclick="selectStation('BP')" data-st="BP" class="st-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border">BP</button>
-                                <button type="button" onclick="selectStation('Shell')" data-st="Shell" class="st-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border">Shell</button>
-                                <button type="button" onclick="selectStation('Circle K')" data-st="Circle K" class="st-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border">Circle K</button>
-                                <button type="button" onclick="selectStation('Moya')" data-st="Moya" class="st-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border">Moya</button>
-                                <button type="button" onclick="selectStation('Auchan')" data-st="Auchan" class="st-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border">Auchan</button>
-                                <button type="button" onclick="selectStation('Inna')" data-st="Inna" class="st-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border">Inna</button>
-                            </div>
-                            <input id="entryStationCustom" type="text" placeholder="Wpisz nazwę stacji..." class="hidden bg-white dark:bg-surface-900 border border-zinc-300 dark:border-zinc-700">
-                        </div>
-                        <div class="form-grid-2">
-                            <div><label class="form-label text-zinc-500">Ilość (litry)</label><input id="entryLiters" type="number" step="0.01" oninput="calcFuel('liters')" class="bg-white dark:bg-surface-900 border border-zinc-300 dark:border-zinc-700"></div>
-                            <div><label class="form-label text-zinc-500">Cena za litr (zł)</label><input id="entryPricePerLiter" type="number" step="0.01" oninput="calcFuel('price')" class="bg-white dark:bg-surface-900 border border-zinc-300 dark:border-zinc-700"></div>
-                        </div>
-                        <div class="flex items-start justify-between gap-3 pt-1">
-                            <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer select-none"><input id="entryFullTank" type="checkbox" checked class="w-4 h-4 rounded accent-emerald-500"><span>Tankowanie do pełna</span></label>
-                            <div class="w-28 shrink-0"><select id="entryFuelType" class="bg-white dark:bg-surface-900 border border-zinc-300 dark:border-zinc-700 font-semibold"><option value="Pb95">Pb95</option><option value="Pb98">Pb98</option><option value="LPG">LPG</option><option value="Diesel">Diesel</option></select></div>
-                        </div>
-                    </div>
-                    <div id="subcatField" class="hidden">
-                        <label class="form-label text-zinc-500">Podkategoria</label>
-                        <select id="entrySubcat" class="bg-zinc-100 dark:bg-surface-850 border border-zinc-300 dark:border-zinc-700">
-                            <option value="Olej i filtry">Olej i filtry</option><option value="Serwis / Naprawa">Serwis / Naprawa</option><option value="Części">Części</option><option value="OC/AC">OC/AC</option><option value="Przegląd techniczny">Przegląd techniczny</option><option value="Myjnia">Myjnia</option><option value="Inne">Inne</option>
+                <div class="grid-2-safe">
+                    <div>
+                        <label class="form-label">Typ wpisu</label>
+                        <select id="entryType" onchange="toggleEntryFields()">
+                            <option value="fuel">Tankowanie</option>
+                            <option value="service">Serwis / Koszt</option>
                         </select>
                     </div>
-                    <div><label class="form-label text-zinc-500">Kwota całkowita (PLN)</label><input id="entryAmount" type="number" step="0.01" required oninput="calcFuel('amount')" class="text-lg font-extrabold text-amber-500 bg-zinc-100 dark:bg-surface-850 border border-zinc-300 dark:border-zinc-700"></div>
-                    <div><label class="form-label text-zinc-500">Notatka / Opis</label><input id="entryNote" type="text" class="bg-zinc-100 dark:bg-surface-850 border border-zinc-300 dark:border-zinc-700"></div>
-                    <div class="pt-2 flex gap-3">
-                        <button type="button" onclick="cancelEntryForm()" class="flex-1 py-3 rounded-xl text-sm font-semibold bg-zinc-200 dark:bg-surface-800">Anuluj</button>
-                        <button type="submit" class="flex-1 py-3 rounded-xl text-sm font-bold bg-amber-500 text-zinc-950">Zapisz wpis</button>
+                    <div id="stationField">
+                        <label class="form-label">Stacja paliw</label>
+                        <select id="entryStation">
+                            <option value="Orlen">Orlen</option>
+                            <option value="Circle K">Circle K</option>
+                            <option value="BP">BP</option>
+                            <option value="Shell">Shell</option>
+                            <option value="Moya">Moya</option>
+                            <option value="Auchan">Auchan</option>
+                        </select>
                     </div>
-                </form>
+                </div>
+
+                <div id="subcatField" class="hidden space-y-1.5">
+                    <label class="form-label">Podkategoria</label>
+                    <select id="entrySubcat">
+                        <option value="Olej i filtry">Olej i filtry</option>
+                        <option value="Serwis / Naprawa">Serwis / Naprawa</option>
+                        <option value="Części">Części</option>
+                        <option value="OC/AC">OC/AC</option>
+                        <option value="Przegląd techniczny">Przegląd techniczny</option>
+                        <option value="Myjnia">Myjnia</option>
+                        <option value="Inne">Inne</option>
+                    </select>
+                </div>
+
+                <div id="fuelFields" class="grid-2-safe">
+                    <div>
+                        <label class="form-label">Litry (L)</label>
+                        <input id="entryLiters" type="number" step="0.01" oninput="calcFuel('liters')" />
+                    </div>
+                    <div>
+                        <label class="form-label">Cena / L (zł)</label>
+                        <input id="entryPrice" type="number" step="0.01" oninput="calcFuel('price')" />
+                    </div>
+                </div>
+
+                <div class="grid-2-safe">
+                    <div class="pt-1">
+                        <label class="form-label">Kwota całkowita (PLN)</label>
+                        <input id="entryAmount" type="number" step="0.01" oninput="calcFuel('amount')" class="font-extrabold text-amber-400" />
+                    </div>
+                    <div class="flex items-end pb-2">
+                        <label class="flex items-center gap-2.5 text-sm font-medium cursor-pointer">
+                            <input id="entryFull" type="checkbox" checked class="w-4 h-4 accent-red-600" />
+                            Tankowanie do pełna
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="form-label">Notatka</label>
+                    <input id="entryNote" type="text" placeholder="np. trasa Tarnobrzeg - Baranów" />
+                </div>
+
+                <div class="flex gap-2.5 pt-1">
+                    <button class="btn btn-primary flex-1" onclick="saveEntry()">Zapisz wpis</button>
+                    <button class="btn" onclick="switchView('history')">Anuluj</button>
+                </div>
             </div>
         </section>
 
-        <!-- VIEW 7: FULLSCREEN COURIER FORM -->
-        <section id="view-courier-form" class="hidden space-y-4 max-w-2xl mx-auto pb-8">
-            <div class="flex items-center justify-between gap-3">
-                <button type="button" onclick="cancelCourierForm()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white dark:bg-surface-900 border border-zinc-200 dark:border-zinc-800 text-xs font-semibold"><i data-lucide="arrow-left" class="w-4 h-4"></i> Powrót</button>
-                <h2 id="courierModalTitle" class="font-bold text-base sm:text-lg">Nowa trasa kurierska</h2>
-                <div class="w-16"></div>
-            </div>
-            <div class="bg-white dark:bg-surface-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-6 shadow-sm">
-                <form id="courierForm" onsubmit="saveCourierRoute(event)" class="space-y-4">
-                    <input type="hidden" id="cId">
-                    <div class="form-grid-2">
-                        <div><label class="form-label text-zinc-500">Data</label><input id="cDate" type="date" required class="bg-zinc-100 dark:bg-surface-850 border border-zinc-300 dark:border-zinc-700"></div>
-                        <div><label class="form-label text-zinc-500">Liczba paczek</label><input id="cPackages" type="number" min="0" required oninput="updateCourierPreview()" class="font-bold bg-zinc-100 dark:bg-surface-850 border border-zinc-300 dark:border-zinc-700"></div>
+        <!-- PEŁNOEKRANOWY FORMULARZ TRASY -->
+        <section id="view-courier-form" class="hidden space-y-4">
+            <div class="card space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-base font-bold">Nowa trasa kurierska</h2>
+                    <button class="btn" onclick="switchView('courier')">← Powrót</button>
+                </div>
+                <div class="grid-2-safe">
+                    <div>
+                        <label class="form-label">Data</label>
+                        <input id="courDate" type="date" />
                     </div>
-                    <div class="space-y-3 p-3.5 rounded-xl bg-zinc-100/70 dark:bg-surface-850 border border-zinc-200 dark:border-zinc-800">
-                        <div class="grid grid-cols-2 gap-1.5 bg-zinc-200/70 dark:bg-surface-950 p-1 rounded-xl">
-                            <button type="button" id="cdModeDirect" onclick="setCourierDistMode('direct')" class="py-1.5 rounded-lg text-xs font-semibold">Wpisz km</button>
-                            <button type="button" id="cdModeOdo" onclick="setCourierDistMode('odo')" class="py-1.5 rounded-lg text-xs font-semibold">Licznik Start / Koniec</button>
-                        </div>
-                        <div id="cDistDirectWrap"><label class="form-label text-zinc-500">Przejechane kilometry (km)</label><input id="cDistance" type="number" step="0.1" oninput="updateCourierPreview()" class="bg-white dark:bg-surface-900 border border-zinc-300 dark:border-zinc-700"></div>
-                        <div id="cDistOdoWrap" class="hidden form-grid-2">
-                            <div><label class="form-label text-zinc-500">Licznik Start</label><input id="cOdoStart" type="number" oninput="updateCourierPreview()" class="bg-white dark:bg-surface-900 border border-zinc-300 dark:border-zinc-700"></div>
-                            <div><label class="form-label text-zinc-500">Licznik Koniec</label><input id="cOdoEnd" type="number" oninput="updateCourierPreview()" class="bg-white dark:bg-surface-900 border border-zinc-300 dark:border-zinc-700"></div>
-                        </div>
+                    <div>
+                        <label class="form-label">Liczba paczek</label>
+                        <input id="courPkgs" type="number" step="1" value="20" />
                     </div>
-                    <div class="form-grid-2">
-                        <div><label class="form-label text-zinc-500">Stawka za paczkę (zł)</label><input id="cRatePkg" type="number" step="0.01" oninput="updateCourierPreview()" class="bg-zinc-100 dark:bg-surface-850 border border-zinc-300 dark:border-zinc-700"></div>
-                        <div><label class="form-label text-zinc-500">Kilometrówka (zł/km)</label><input id="cRateKm" type="number" step="0.01" oninput="updateCourierPreview()" class="bg-zinc-100 dark:bg-surface-850 border border-zinc-300 dark:border-zinc-700"></div>
+                </div>
+                <div class="grid-2-safe">
+                    <div>
+                        <label class="form-label">Kilometry trasy</label>
+                        <input id="courKm" type="number" step="0.1" value="45" />
                     </div>
-                    <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-between">
-                        <div class="text-xs space-y-0.5">
-                            <div>Dystans: <strong id="cPrevDist">0 km</strong></div>
-                            <div>Przychód: <strong id="cPrevRev">0,00 zł</strong> • Koszt TCO: <strong id="cPrevCost" class="text-amber-500">0,00 zł</strong></div>
-                        </div>
-                        <div class="text-right"><div class="text-[10px] text-zinc-500">Zysk netto</div><div id="cPrevNet" class="text-lg font-extrabold text-emerald-500">0,00 zł</div></div>
+                    <div>
+                        <label class="form-label">Stawka za paczkę (zł)</label>
+                        <input id="courPkgRate" type="number" step="0.1" />
                     </div>
-                    <div><label class="form-label text-zinc-500">Notatka</label><input id="cNote" type="text" class="bg-zinc-100 dark:bg-surface-850 border border-zinc-300 dark:border-zinc-700"></div>
-                    <div class="pt-2 flex gap-3">
-                        <button type="button" onclick="cancelCourierForm()" class="flex-1 py-3 rounded-xl text-sm font-semibold bg-zinc-200 dark:bg-surface-800">Anuluj</button>
-                        <button type="submit" class="flex-1 py-3 rounded-xl text-sm font-bold bg-emerald-500 text-zinc-950">Zapisz trasę</button>
+                </div>
+                <div class="grid-2-safe">
+                    <div>
+                        <label class="form-label">Kilometrówka / km (zł)</label>
+                        <input id="courKmRate" type="number" step="0.05" />
                     </div>
-                </form>
+                    <div>
+                        <label class="form-label">Notatka</label>
+                        <input id="courNote" type="text" placeholder="np. wieczorna trasa" />
+                    </div>
+                </div>
+                <button class="btn btn-primary w-full" onclick="saveCourier()">Zapisz trasę</button>
             </div>
         </section>
+    </div>
 
-    </main>
-
-    <!-- Mobile Bottom Navigation -->
-    <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-surface-950/95 backdrop-blur-lg border-t border-zinc-200 dark:border-zinc-800 px-1 pb-safe">
-        <div class="grid grid-cols-5 h-16">
-            <button onclick="switchTab('dashboard')" data-mnav="dashboard" class="mnav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-semibold text-zinc-500"><i data-lucide="layout-dashboard" class="w-5 h-5"></i><span>Pulpit</span></button>
-            <button onclick="switchTab('courier')" data-mnav="courier" class="mnav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-semibold text-zinc-500"><i data-lucide="package" class="w-5 h-5"></i><span>Paczki</span></button>
-            <button onclick="openEntryModal()" data-mnav="entry-form" class="mnav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-semibold text-amber-500"><div class="w-9 h-9 rounded-full bg-amber-500 text-zinc-950 flex items-center justify-center shadow-lg shadow-amber-500/25"><i data-lucide="plus" class="w-5 h-5 stroke-[2.5]"></i></div></button>
-            <button onclick="switchTab('history')" data-mnav="history" class="mnav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-semibold text-zinc-500"><i data-lucide="list" class="w-5 h-5"></i><span>Historia</span></button>
-            <button onclick="switchTab('settings')" data-mnav="settings" class="mnav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-semibold text-zinc-500"><i data-lucide="settings" class="w-5 h-5"></i><span>Opcje</span></button>
-        </div>
+    <nav class="bottom-nav">
+        <button id="nav-dashboard" class="active" onclick="switchView('dashboard')">📊<span>Pulpit</span></button>
+        <button id="nav-stations" onclick="switchView('stations')">⛽<span>Stacje</span></button>
+        <button id="nav-entry-form" onclick="openEntryForm()">➕<span>Wpis</span></button>
+        <button id="nav-courier" onclick="switchView('courier')">📦<span>Paczki</span></button>
+        <button id="nav-history" onclick="switchView('history')">📋<span>Historia</span></button>
     </nav>
 
     <script>
-        const STORAGE_KEY = 'kosztometr_peugeot206_v2';
-        const KNOWN_STATIONS = ['Orlen', 'BP', 'Shell', 'Circle K', 'Moya', 'Auchan'];
-        const CAT_LABELS = { fuel: 'Paliwo', service: 'Serwis / Naprawy', fees: 'Ubezp. / Przegląd', other: 'Inne / Myjnia' };
-        const CAT_COLORS = { fuel: '#10b981', service: '#f59e0b', fees: '#3b82f6', other: '#a855f7' };
-
-        let appData = {
-            settings: { carName: 'Peugeot 206 1.1 (1999)', initialOdo: 238000, tankCapacity: 50, defaultRatePkg: 4.50, defaultRateKm: 0.45, theme: 'dark' },
-            entries: [],
-            courierRoutes: []
+        const STORAGE_KEY = 'kosztometr_peugeot206_preview_v1';
+        const DEMO = {
+            settings: { tankCapacity: 50, monthlyFixed: 180, pkgRate: 3.5, kmRate: 0.9 },
+            entries: [
+                { id: 1, date: '2026-11-28', odo: 239800, type: 'fuel', station: 'Orlen', subcat: '', liters: 38.4, price: 6.19, amount: 237.7, full: true, note: 'Punkt startowy' },
+                { id: 2, date: '2026-12-05', odo: 240460, type: 'fuel', station: 'Circle K', subcat: '', liters: 39.1, price: 6.14, amount: 240.07, full: true, note: 'Dojazdy' },
+                { id: 3, date: '2026-12-12', odo: 241120, type: 'fuel', station: 'BP', subcat: '', liters: 37.8, price: 6.24, amount: 235.87, full: true, note: 'Pełny bak' },
+                { id: 4, date: '2026-12-18', odo: 241760, type: 'fuel', station: 'Auchan', subcat: '', liters: 36.5, price: 5.99, amount: 218.64, full: true, note: 'Tankowanie' },
+                { id: 5, date: '2026-12-10', odo: 240900, type: 'service', station: '', subcat: 'Olej i filtry', liters: 0, price: 0, amount: 260, full: false, note: 'Przegląd okresowy' }
+            ],
+            courier: [
+                { id: 1, date: '2026-12-15', packages: 20, km: 44, pkgRate: 3.5, kmRate: 0.9, note: 'Wieczór Tarnobrzeg' },
+                { id: 2, date: '2026-12-16', packages: 22, km: 48, pkgRate: 3.5, kmRate: 0.9, note: 'Wieczór Tarnobrzeg' }
+            ]
         };
 
-        let currentPeriod = 'all', currentFormCategory = 'fuel', selectedStation = 'Orlen', courierDistMode = 'direct', lastMainTab = 'dashboard';
-        let charts = {};
+        let state = loadState();
+        let chartFuel = null, chartStations = null;
 
-        function getDemoData() {
-            return {
-                entries: [
-                    { id: 'd1', date: '2026-08-10', odo: 238000, category: 'fuel', station: 'Orlen', amount: 244.40, liters: 40.0, pricePerLiter: 6.11, fullTank: true, fuelType: 'Pb95', note: 'Tankowanie startowe' },
-                    { id: 'd2', date: '2026-08-24', odo: 238560, category: 'service', amount: 280.00, subcat: 'Olej i filtry', note: 'Wymiana oleju 10W40' },
-                    { id: 'd3', date: '2026-09-03', odo: 238620, category: 'fuel', station: 'BP', amount: 256.83, liters: 41.9, pricePerLiter: 6.13, fullTank: true, fuelType: 'Pb95', note: 'Pb95 do pełna' },
-                    { id: 'd5', date: '2026-09-26', odo: 239250, category: 'fuel', station: 'Auchan', amount: 241.66, liters: 40.9, pricePerLiter: 5.91, fullTank: true, fuelType: 'Pb95', note: 'Tańsze paliwo Auchan' },
-                    { id: 'd7', date: '2026-10-21', odo: 239890, category: 'fuel', station: 'Circle K', amount: 252.86, liters: 40.4, pricePerLiter: 6.26, fullTank: true, fuelType: 'Pb95', note: 'Pb95 miasto / dostawy' },
-                    { id: 'd12', date: '2026-12-17', odo: 241510, category: 'fuel', station: 'Auchan', amount: 138.94, liters: 23.5, pricePerLiter: 5.91, fullTank: true, fuelType: 'Pb95', note: 'Dolewka do pełna' }
-                ],
-                courierRoutes: [
-                    { id: 'c1', date: '2026-11-08', packages: 20, distance: 41, ratePkg: 4.50, rateKm: 0.45, note: 'Standardowy rejon' },
-                    { id: 'c2', date: '2026-12-05', packages: 22, distance: 49, ratePkg: 4.50, rateKm: 0.45, note: 'Trasa wieczorna' },
-                    { id: 'c3', date: '2026-12-16', packages: 21, distance: 43, ratePkg: 4.50, rateKm: 0.45, note: 'Paczki wieczorne' }
-                ]
-            };
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.add('show');
+            setTimeout(() => el.classList.remove('show'), 2200);
         }
 
-        function loadData() {
+        function loadState() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    appData.settings = { ...appData.settings, ...(parsed.settings || {}) };
-                    appData.entries = Array.isArray(parsed.entries) ? parsed.entries : [];
-                    appData.courierRoutes = Array.isArray(parsed.courierRoutes) ? parsed.courierRoutes : [];
-                } else {
-                    const demo = getDemoData();
-                    appData.entries = demo.entries;
-                    appData.courierRoutes = demo.courierRoutes;
-                    saveData();
-                }
-            } catch (e) { console.error(e); }
-            applyTheme(appData.settings.theme || 'dark');
+                return raw ? { ...structuredClone(DEMO), ...JSON.parse(raw) } : structuredClone(DEMO);
+            } catch {
+                return structuredClone(DEMO);
+            }
         }
-        function saveData() { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); }
-        const fmtPLN = (n) => (Number(n) || 0).toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' zł';
-        const fmtNum = (n, dec = 2) => (Number(n) || 0).toLocaleString('pl-PL', { minimumFractionDigits: dec, maximumFractionDigits: dec });
-        const fmtKm = (n) => Math.round(Number(n) || 0).toLocaleString('pl-PL') + ' km';
+        function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
 
-        function applyTheme(theme) { document.documentElement.classList.toggle('dark', theme === 'dark'); appData.settings.theme = theme; }
-        function toggleTheme() { applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark'); saveData(); renderAll(); }
-
-        function showToast(msg, type = 'success') {
-            const el = document.createElement('div');
-            el.className = `${type === 'error' ? 'bg-red-600 text-white' : 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950'} px-4 py-3 rounded-xl text-xs font-semibold shadow-xl transition-all duration-300 opacity-0 translate-y-2`;
-            el.textContent = msg;
-            document.getElementById('toastContainer').appendChild(el);
-            requestAnimationFrame(() => el.classList.remove('opacity-0', 'translate-y-2'));
-            setTimeout(() => { el.classList.add('opacity-0', 'translate-y-2'); setTimeout(() => el.remove(), 300); }, 2800);
-        }
-
-        function customConfirm(title, message, onOk) {
-            const modal = document.getElementById('confirmModal');
-            document.getElementById('confirmTitle').textContent = title;
-            document.getElementById('confirmMessage').textContent = message;
-            modal.classList.remove('hidden'); modal.classList.add('flex');
-            const close = () => { modal.classList.add('hidden'); modal.classList.remove('flex'); };
-            document.getElementById('confirmCancel').onclick = close;
-            document.getElementById('confirmOk').onclick = () => { close(); onOk(); };
-        }
-
-        function switchTab(tab) {
-            if (tab !== 'entry-form' && tab !== 'courier-form') lastMainTab = tab;
-            ['dashboard', 'courier', 'history', 'calculator', 'settings', 'entry-form', 'courier-form'].forEach(t => {
-                const el = document.getElementById(`view-${t}`);
-                if (el) el.classList.toggle('hidden', t !== tab);
-            });
-            document.querySelectorAll('.nav-btn').forEach(btn => {
-                const active = btn.dataset.nav === tab;
-                btn.classList.toggle('bg-white', active); btn.classList.toggle('dark:bg-surface-800', active);
-                btn.classList.toggle('text-amber-500', active); btn.classList.toggle('shadow-sm', active); btn.classList.toggle('text-zinc-500', !active);
-            });
-            document.querySelectorAll('.mnav-btn').forEach(btn => {
-                if (btn.dataset.mnav === 'entry-form') return;
-                const active = btn.dataset.mnav === tab;
-                btn.classList.toggle('text-amber-500', active); btn.classList.toggle('text-zinc-500', !active);
-            });
-            if (tab === 'dashboard') renderAllCharts();
-            if (tab === 'courier') renderCourier();
-            if (tab === 'calculator') updateCalculator();
-            if (tab === 'settings') populateSettingsForm();
+        function switchView(view) {
+            document.querySelectorAll("section[id^='view-']").forEach(s => s.classList.add('hidden'));
+            const target = document.getElementById('view-' + view);
+            if (target) target.classList.remove('hidden');
+            document.querySelectorAll('.bottom-nav button').forEach(b => b.classList.remove('active'));
+            const nav = document.getElementById('nav-' + view);
+            if (nav) nav.classList.add('active');
             window.scrollTo(0, 0);
-            lucide.createIcons();
-        }
-
-        function setPeriod(period) {
-            currentPeriod = period;
-            document.querySelectorAll('.period-btn').forEach(btn => {
-                const active = btn.dataset.period === period;
-                btn.classList.toggle('bg-white', active); btn.classList.toggle('dark:bg-surface-800', active);
-                btn.classList.toggle('text-amber-500', active); btn.classList.toggle('shadow-sm', active); btn.classList.toggle('text-zinc-500', !active);
-            });
             renderAll();
         }
 
-        function getSortedEntries() { return [...appData.entries].sort((a, b) => a.odo - b.odo || a.date.localeCompare(b.date)); }
-        function filterByPeriod(entries) {
-            if (currentPeriod === 'all') return entries;
-            const now = new Date();
-            return entries.filter(e => {
-                const d = new Date(e.date);
-                if (currentPeriod === 'month') return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
-                if (currentPeriod === 'year') return d.getFullYear() === now.getFullYear();
-                if (currentPeriod === '90d') return (now - d) / 86400000 <= 90;
-                return true;
-            });
+        function toggleEntryFields() {
+            const isFuel = document.getElementById('entryType').value === 'fuel';
+            document.getElementById('stationField').classList.toggle('hidden', !isFuel);
+            document.getElementById('fuelFields').classList.toggle('hidden', !isFuel);
+            document.getElementById('subcatField').classList.toggle('hidden', isFuel);
         }
 
-        function enrichFuelStats(sortedEntries) {
-            const statsMap = {};
-            let lastFullOdo = null, litersSinceFull = 0;
-            for (const e of sortedEntries) {
-                if (e.category !== 'fuel') continue;
-                const l = Number(e.liters) || 0;
-                if (lastFullOdo === null) { if (e.fullTank) lastFullOdo = e.odo; continue; }
-                litersSinceFull += l;
-                if (e.fullTank && e.odo > lastFullOdo) {
-                    const dist = e.odo - lastFullOdo;
-                    statsMap[e.id] = { dist, cons: (litersSinceFull / dist) * 100, fuelCostPerKm: (Number(e.amount) || 0) / dist };
-                    lastFullOdo = e.odo; litersSinceFull = 0;
+        function calcFuel(source) {
+            const lEl = document.getElementById('entryLiters');
+            const pEl = document.getElementById('entryPrice');
+            const aEl = document.getElementById('entryAmount');
+            const l = parseFloat(lEl.value) || 0;
+            const p = parseFloat(pEl.value) || 0;
+            const a = parseFloat(aEl.value) || 0;
+            if (source === 'liters' || source === 'price') {
+                if (l > 0 && p > 0) aEl.value = (l * p).toFixed(2);
+            } else if (source === 'amount' && a > 0 && p > 0 && !l) {
+                lEl.value = (a / p).toFixed(2);
+            }
+        }
+
+        function openEntryForm(entry = null) {
+            document.getElementById('entryFormTitle').textContent = entry ? 'Edytuj wpis' : 'Nowy wpis';
+            document.getElementById('entryId').value = entry ? entry.id : '';
+            document.getElementById('entryDate').value = entry ? entry.date : new Date().toISOString().slice(0, 10);
+            document.getElementById('entryOdo').value = entry ? entry.odo : '';
+            document.getElementById('entryType').value = entry ? entry.type : 'fuel';
+            document.getElementById('entryStation').value = entry && entry.station ? entry.station : 'Orlen';
+            document.getElementById('entrySubcat').value = entry && entry.subcat ? entry.subcat : 'Olej i filtry';
+            document.getElementById('entryLiters').value = entry ? entry.liters : '';
+            document.getElementById('entryPrice').value = entry ? entry.price : '';
+            document.getElementById('entryAmount').value = entry ? entry.amount : '';
+            document.getElementById('entryFull').checked = entry ? !!entry.full : true;
+            document.getElementById('entryNote').value = entry ? entry.note : '';
+            toggleEntryFields();
+            switchView('entry-form');
+        }
+
+        function openCourierForm() {
+            document.getElementById('courDate').value = new Date().toISOString().slice(0, 10);
+            document.getElementById('courPkgRate').value = state.settings.pkgRate;
+            document.getElementById('courKmRate').value = state.settings.kmRate;
+            switchView('courier-form');
+        }
+
+        function saveEntry() {
+            const idVal = document.getElementById('entryId').value;
+            const type = document.getElementById('entryType').value;
+            const item = {
+                id: idVal ? Number(idVal) : Date.now(),
+                date: document.getElementById('entryDate').value || new Date().toISOString().slice(0, 10),
+                odo: Number(document.getElementById('entryOdo').value) || 0,
+                type,
+                station: type === 'fuel' ? document.getElementById('entryStation').value : '',
+                subcat: type === 'service' ? document.getElementById('entrySubcat').value : '',
+                liters: type === 'fuel' ? (parseFloat(document.getElementById('entryLiters').value) || 0) : 0,
+                price: type === 'fuel' ? (parseFloat(document.getElementById('entryPrice').value) || 0) : 0,
+                amount: parseFloat(document.getElementById('entryAmount').value) || 0,
+                full: type === 'fuel' ? document.getElementById('entryFull').checked : false,
+                note: document.getElementById('entryNote').value.trim()
+            };
+            if (idVal) state.entries = state.entries.map(e => e.id === item.id ? item : e);
+            else state.entries.push(item);
+            saveState();
+            showToast('Zapisano wpis');
+            switchView('history');
+        }
+
+        function deleteEntry(id) {
+            state.entries = state.entries.filter(e => e.id !== id);
+            saveState();
+            showToast('Usunięto wpis');
+            renderAll();
+        }
+
+        function saveCourier() {
+            state.courier.push({
+                id: Date.now(),
+                date: document.getElementById('courDate').value || new Date().toISOString().slice(0, 10),
+                packages: Number(document.getElementById('courPkgs').value) || 0,
+                km: parseFloat(document.getElementById('courKm').value) || 0,
+                pkgRate: parseFloat(document.getElementById('courPkgRate').value) || 0,
+                kmRate: parseFloat(document.getElementById('courKmRate').value) || 0,
+                note: document.getElementById('courNote').value.trim()
+            });
+            saveState();
+            showToast('Dodano trasę');
+            switchView('courier');
+        }
+
+        function computeMetrics() {
+            const fuels = state.entries.filter(e => e.type === 'fuel' && e.odo > 0).sort((a, b) => a.odo - b.odo);
+            const segments = [];
+            for (let i = 1; i < fuels.length; i++) {
+                const prev = fuels[i - 1], cur = fuels[i];
+                const dist = cur.odo - prev.odo;
+                if (dist > 0 && cur.full && cur.liters > 0) {
+                    const l100 = (cur.liters / dist) * 100;
+                    const km100zl = cur.amount > 0 ? (dist / cur.amount) * 100 : 0;
+                    segments.push({ date: cur.date, station: cur.station || 'Inna', dist, l100, km100zl, price: cur.price });
                 }
             }
-            return statsMap;
-        }
+            const totalSpend = state.entries.reduce((s, e) => s + (e.amount || 0), 0);
+            const fuelSpend = state.entries.filter(e => e.type === 'fuel').reduce((s, e) => s + (e.amount || 0), 0);
+            const totalKm = fuels.length >= 2 ? fuels[fuels.length - 1].odo - fuels[0].odo : 0;
+            const avgL100 = segments.length ? segments.reduce((s, x) => s + x.l100, 0) / segments.length : 0;
+            const tcoPerKm = totalKm > 0 ? totalSpend / totalKm : 0;
+            const fuelPerKm = totalKm > 0 ? fuelSpend / totalKm : 0;
 
-        function computeMetrics(entries) {
-            const sorted = [...entries].sort((a, b) => a.odo - b.odo || a.date.localeCompare(b.date));
-            let totalCost = 0, fuelCost = 0, totalLiters = 0;
-            const catTotals = { fuel: 0, service: 0, fees: 0, other: 0 };
-            sorted.forEach(e => {
-                const amt = Number(e.amount) || 0;
-                totalCost += amt; catTotals[e.category] = (catTotals[e.category] || 0) + amt;
-                if (e.category === 'fuel') { fuelCost += amt; totalLiters += Number(e.liters) || 0; }
+            const map = {};
+            segments.forEach(s => {
+                if (!map[s.station]) map[s.station] = { station: s.station, count: 0, l100: 0, km100zl: 0, price: 0 };
+                map[s.station].count++;
+                map[s.station].l100 += s.l100;
+                map[s.station].km100zl += s.km100zl;
+                map[s.station].price += s.price;
             });
-            const minOdo = sorted.length ? sorted[0].odo : appData.settings.initialOdo;
-            const maxOdo = sorted.length ? sorted[sorted.length - 1].odo : appData.settings.initialOdo;
-            const totalDistance = Math.max(0, maxOdo - minOdo);
-            const fuelStats = enrichFuelStats(getSortedEntries());
-            let weightedLiters = 0, weightedDist = 0;
-            sorted.forEach(e => { if (fuelStats[e.id]) { weightedDist += fuelStats[e.id].dist; weightedLiters += (fuelStats[e.id].cons * fuelStats[e.id].dist) / 100; } });
-            const avgConsumption = weightedDist > 0 ? (weightedLiters / weightedDist) * 100 : (totalDistance > 0 ? (totalLiters / totalDistance) * 100 : 0);
-            const avgPrice = totalLiters > 0 ? fuelCost / totalLiters : 0;
-            const tcoPerKm = totalDistance > 0 ? totalCost / totalDistance : 0;
-            const fuelPerKm = totalDistance > 0 ? fuelCost / totalDistance : 0;
-            const otherPerKm = totalDistance > 0 ? (totalCost - fuelCost) / totalDistance : 0;
-            let months = 1;
-            if (sorted.length > 1) months = Math.max(1, (new Date(sorted[sorted.length - 1].date) - new Date(sorted[0].date)) / (86400000 * 30.44));
-            return { totalCost, fuelCost, catTotals, totalDistance, minOdo, maxOdo, avgConsumption, avgPrice, tcoPerKm, fuelPerKm, otherPerKm, monthlyAvg: totalCost / months, count: sorted.length, fuelStats };
-        }
+            const stations = Object.values(map).map(b => ({
+                station: b.station,
+                count: b.count,
+                avgL100: b.l100 / b.count,
+                avgKm100zl: b.km100zl / b.count,
+                avgPrice: b.price / b.count,
+                tankRange: (b.l100 / b.count) > 0 ? (state.settings.tankCapacity / (b.l100 / b.count)) * 100 : 0
+            })).sort((a, b) => b.avgKm100zl - a.avgKm100zl);
 
-        const getChartTextColor = () => document.documentElement.classList.contains('dark') ? '#a1a1aa' : '#52525b';
-        const getGridColor = () => document.documentElement.classList.contains('dark') ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)';
-        function destroyChart(id) { if (charts[id]) { charts[id].destroy(); delete charts[id]; } }
+            return { segments, totalSpend, totalKm, avgL100, tcoPerKm, fuelPerKm, stations };
+        }
 
         function renderAll() {
-            const allSorted = getSortedEntries(), filtered = filterByPeriod(allSorted);
-            const m = computeMetrics(filtered), allM = computeMetrics(allSorted);
-            document.getElementById('headerCarName').textContent = appData.settings.carName;
-            document.getElementById('headerOdometer').textContent = fmtKm(allM.maxOdo);
-            document.getElementById('stationTankLabel').textContent = `bak ${appData.settings.tankCapacity || 50} L`;
-            document.getElementById('kpiTcoPerKm').textContent = fmtPLN(m.tcoPerKm);
-            document.getElementById('kpiFuelPerKm').textContent = fmtPLN(m.fuelPerKm);
-            document.getElementById('kpiOtherPerKm').textContent = fmtPLN(m.otherPerKm);
-            document.getElementById('kpiAvgConsumption').innerHTML = `${fmtNum(m.avgConsumption)} <span class="text-sm font-semibold text-zinc-400">l</span>`;
-            document.getElementById('kpiAvgPrice').textContent = fmtPLN(m.avgPrice) + '/l';
-            document.getElementById('kpiTotalCost').textContent = fmtPLN(m.totalCost);
-            document.getElementById('kpiMonthlyAvg').textContent = fmtPLN(m.monthlyAvg);
-            document.getElementById('kpiTotalDistance').textContent = fmtKm(m.totalDistance);
-            document.getElementById('kpiEntryCount').textContent = m.count;
-            updateStationFilterOptions(allSorted);
-            renderAllCharts(); renderHistory(); renderCourier(); updateCalculator();
-            lucide.createIcons();
-        }
+            const m = computeMetrics();
+            const pkgTotal = state.courier.reduce((s, c) => s + c.packages, 0);
+            const courKm = state.courier.reduce((s, c) => s + c.km, 0);
+            const courRev = state.courier.reduce((s, c) => s + c.packages * c.pkgRate + c.km * c.kmRate, 0);
+            const costRate = m.tcoPerKm > 0 ? m.tcoPerKm : 0.55;
+            const courCost = courKm * costRate;
+            const courNet = courRev - courCost;
 
-        function renderAllCharts() {
-            const filtered = filterByPeriod(getSortedEntries()), m = computeMetrics(filtered);
-            const gridColor = getGridColor();
-            Chart.defaults.color = getChartTextColor();
-            Chart.defaults.font.family = 'Inter, sans-serif';
+            document.getElementById('kpiTco').textContent = m.tcoPerKm.toFixed(2).replace('.', ',') + ' zł';
+            document.getElementById('kpiTcoSplit').textContent = `paliwo ${m.fuelPerKm.toFixed(2)} · reszta ${Math.max(0, m.tcoPerKm - m.fuelPerKm).toFixed(2)}`;
+            document.getElementById('kpiFuel').textContent = m.avgL100.toFixed(1).replace('.', ',') + ' L/100';
+            document.getElementById('kpiSpend').textContent = Math.round(m.totalSpend) + ' zł';
+            document.getElementById('kpiKm').textContent = m.totalKm + ' km';
+            document.getElementById('kpiNet').textContent = Math.round(courNet) + ' zł';
+            document.getElementById('kpiPkg').textContent = pkgTotal + ' paczek · ' + courKm + ' km';
 
-            destroyChart('costPerKm');
-            const labelsTco = [], dataTco = [];
-            let cumCost = 0; const startOdo = filtered.length ? filtered[0].odo : 0;
-            filtered.forEach(e => { cumCost += Number(e.amount) || 0; const d = e.odo - startOdo; if (d > 0) { labelsTco.push(e.date.slice(5)); dataTco.push(Number((cumCost / d).toFixed(2))); } });
-            charts['costPerKm'] = new Chart(document.getElementById('chartCostPerKm'), {
-                type: 'line', data: { labels: labelsTco, datasets: [{ label: 'Koszt 1 km (PLN)', data: dataTco, borderColor: '#f59e0b', backgroundColor: 'rgba(245, 158, 11, 0.12)', fill: true, tension: 0.35, pointRadius: 3 }] },
-                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { grid: { color: gridColor } }, x: { grid: { display: false } } } }
-            });
+            document.getElementById('stationsList').innerHTML = m.stations.map((s, idx) => `
+                <div class="p-3.5 rounded-2xl bg-slate-900/75 border border-slate-700/50">
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold">#${idx + 1} ${s.station}</span>
+                        <span class="pill">${s.avgKm100zl.toFixed(0)} km / 100 zł</span>
+                    </div>
+                    <div class="text-xs text-slate-400 mt-1.5">
+                        Spalanie: <b>${s.avgL100.toFixed(2)} L/100</b> · Bak ${state.settings.tankCapacity}L: <b>${s.tankRange.toFixed(0)} km</b> · ${s.avgPrice.toFixed(2)} zł/L
+                    </div>
+                </div>
+            `).join('') || '<p class="text-sm text-slate-400">Dodaj min. 2 pełne tankowania.</p>';
 
-            destroyChart('categories');
-            charts['categories'] = new Chart(document.getElementById('chartCategories'), {
-                type: 'doughnut', data: { labels: Object.values(CAT_LABELS), datasets: [{ data: [m.catTotals.fuel, m.catTotals.service, m.catTotals.fees, m.catTotals.other], backgroundColor: [CAT_COLORS.fuel, CAT_COLORS.service, CAT_COLORS.fees, CAT_COLORS.other], borderWidth: 0 }] },
-                options: { responsive: true, maintainAspectRatio: false, cutout: '66%', plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, padding: 12, font: { size: 11 } } } } }
-            });
+            document.getElementById('courierSummary').innerHTML = `
+                <div class="p-3 rounded-xl bg-slate-900/75"><div class="text-xs text-slate-400">Paczki</div><div class="text-lg font-bold">${pkgTotal}</div></div>
+                <div class="p-3 rounded-xl bg-slate-900/75"><div class="text-xs text-slate-400">Przychód</div><div class="text-lg font-bold">${courRev.toFixed(0)} zł</div></div>
+                <div class="p-3 rounded-xl bg-slate-900/75"><div class="text-xs text-slate-400">Koszt TCO</div><div class="text-lg font-bold text-rose-400">${courCost.toFixed(0)} zł</div></div>
+                <div class="p-3 rounded-xl bg-slate-900/75"><div class="text-xs text-slate-400">Zysk netto</div><div class="text-lg font-bold text-emerald-400">${courNet.toFixed(0)} zł</div></div>
+            `;
+            document.getElementById('courierList').innerHTML = state.courier.slice().reverse().map(c => {
+                const rev = c.packages * c.pkgRate + c.km * c.kmRate;
+                const net = rev - c.km * costRate;
+                return `<div class="p-3 rounded-xl bg-slate-900/60 border border-slate-700/40 flex items-center justify-between gap-2">
+                    <div>
+                        <div class="font-semibold text-sm">${c.date} · ${c.packages} paczek · ${c.km} km</div>
+                        <div class="text-xs text-slate-400">${c.note || ''}</div>
+                    </div>
+                    <div class="text-right">
+                        <div class="font-bold text-emerald-400">${net.toFixed(0)} zł netto</div>
+                        <div class="text-xs text-slate-400">przychód ${rev.toFixed(0)} zł</div>
+                    </div>
+                </div>`;
+            }).join('');
 
-            destroyChart('monthly');
-            const monthMap = {};
-            filtered.forEach(e => { const k = e.date.slice(0, 7); if (!monthMap[k]) monthMap[k] = { fuel: 0, service: 0, fees: 0, other: 0 }; monthMap[k][e.category] += Number(e.amount) || 0; });
-            const mLabels = Object.keys(monthMap).sort();
-            charts['monthly'] = new Chart(document.getElementById('chartMonthly'), {
-                type: 'bar', data: { labels: mLabels, datasets: ['fuel', 'service', 'fees', 'other'].map(cat => ({ label: CAT_LABELS[cat], data: mLabels.map(k => Number(monthMap[k][cat].toFixed(2))), backgroundColor: CAT_COLORS[cat], borderRadius: 4 })) },
-                options: { responsive: true, maintainAspectRatio: false, scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, grid: { color: gridColor } } }, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } } }
-            });
-
-            destroyChart('fuel');
-            const fLabels = [], fCons = [], fPrice = [];
-            filtered.forEach(e => { if (e.category === 'fuel') { const st = m.fuelStats[e.id]; fLabels.push(e.date.slice(5)); fCons.push(st ? Number(st.cons.toFixed(2)) : null); fPrice.push(Number(e.pricePerLiter) || null); } });
-            charts['fuel'] = new Chart(document.getElementById('chartFuel'), {
-                type: 'line', data: { labels: fLabels, datasets: [{ label: 'Spalanie (l/100)', data: fCons, borderColor: '#10b981', tension: 0.3, spanGaps: true, yAxisID: 'y' }, { label: 'Cena (zł/l)', data: fPrice, borderColor: '#3b82f6', borderDash: [4, 4], tension: 0.3, spanGaps: true, yAxisID: 'y1' }] },
-                options: { responsive: true, maintainAspectRatio: false, scales: { x: { grid: { display: false } }, y: { position: 'left', grid: { color: gridColor } }, y1: { position: 'right', grid: { display: false } } }, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } } }
-            });
-
-            renderStationComparison(filtered, m.fuelStats);
-        }
-
-        function computeStationStats(entries, fuelStats) {
-            const tankCap = Number(appData.settings.tankCapacity) || 50, map = {};
-            entries.forEach(e => {
-                if (e.category !== 'fuel' || !fuelStats[e.id]) return;
-                const st = fuelStats[e.id], name = (e.station || 'Inna').trim();
-                if (!map[name]) map[name] = { name, dist: 0, liters: 0, cost: 0, count: 0 };
-                map[name].dist += st.dist; map[name].liters += (st.cons * st.dist) / 100; map[name].cost += Number(e.amount) || 0; map[name].count += 1;
-            });
-            return Object.values(map).map(s => {
-                const avgCons = s.dist > 0 ? (s.liters / s.dist) * 100 : 0;
-                return { ...s, avgCons, avgPrice: s.liters > 0 ? s.cost / s.liters : 0, rangePer100PLN: s.cost > 0 ? (s.dist / s.cost) * 100 : 0, rangePerTank: avgCons > 0 ? (tankCap / avgCons) * 100 : 0 };
-            }).sort((a, b) => b.rangePer100PLN - a.rangePer100PLN);
-        }
-
-        function renderStationComparison(entries, fuelStats) {
-            const stats = computeStationStats(entries, fuelStats);
-            const emptyEl = document.getElementById('stationEmptyMsg'), contentEl = document.getElementById('stationContent'), cardsEl = document.getElementById('stationCards'), tankCap = Number(appData.settings.tankCapacity) || 50;
-            if (!stats.length) { emptyEl.classList.remove('hidden'); contentEl.classList.add('hidden'); destroyChart('stations'); return; }
-            emptyEl.classList.add('hidden'); contentEl.classList.remove('hidden');
-            destroyChart('stations');
-            charts['stations'] = new Chart(document.getElementById('chartStations'), {
-                type: 'bar', data: { labels: stats.map(s => s.name), datasets: [{ label: 'Zasięg na 100 zł (km)', data: stats.map(s => Math.round(s.rangePer100PLN)), backgroundColor: '#f59e0b', borderRadius: 6 }, { label: 'Spalanie (l/100km)', data: stats.map(s => Number(s.avgCons.toFixed(2))), backgroundColor: '#10b981', borderRadius: 6, yAxisID: 'y1' }] },
-                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } }, scales: { x: { grid: { display: false } }, y: { position: 'left', grid: { color: getGridColor() } }, y1: { position: 'right', grid: { display: false } } } }
-            });
-            cardsEl.innerHTML = stats.map((s, idx) => `<div class="p-3 rounded-xl bg-zinc-100/80 dark:bg-surface-850 border ${idx === 0 ? 'border-amber-500/40' : 'border-zinc-200 dark:border-zinc-800'} flex flex-col gap-1.5"><div class="flex items-center justify-between"><span class="font-bold text-xs">${idx === 0 ? '<span class="px-1.5 py-0.5 rounded bg-amber-500 text-zinc-950 text-[10px] mr-1">TOP</span>' : ''}${s.name}</span><span class="text-[10px] text-zinc-500">${s.count} pełnych tank.</span></div><div class="grid grid-cols-3 gap-2 text-[11px]"><div><div class="text-zinc-500 text-[10px]">Na 100 zł</div><div class="font-extrabold text-amber-500">${Math.round(s.rangePer100PLN)} km</div></div><div><div class="text-zinc-500 text-[10px]">Bak (${tankCap}L)</div><div class="font-bold">${Math.round(s.rangePerTank)} km</div></div><div><div class="text-zinc-500 text-[10px]">Spalanie</div><div class="font-bold text-emerald-500">${fmtNum(s.avgCons)} l</div></div></div></div>`).join('');
-        }
-
-        function updateStationFilterOptions(allSorted) {
-            const sel = document.getElementById('stationFilter'); if (!sel) return;
-            const current = sel.value, stations = [...new Set(allSorted.filter(e => e.category === 'fuel' && e.station).map(e => e.station))].sort();
-            sel.innerHTML = '<option value="all">Wszystkie stacje</option>' + stations.map(s => `<option value="${s}">${s}</option>`).join('');
-            if (stations.includes(current)) sel.value = current;
+            renderHistory();
+            renderCharts(m);
         }
 
         function renderHistory() {
-            const container = document.getElementById('historyList'), q = document.getElementById('searchInput').value.toLowerCase(), cat = document.getElementById('categoryFilter').value, stFilter = document.getElementById('stationFilter')?.value || 'all';
-            const sortedAsc = getSortedEntries(), fuelStats = enrichFuelStats(sortedAsc);
-            const items = [...sortedAsc].reverse().filter(e => (cat === 'all' || e.category === cat) && (stFilter === 'all' || e.station === stFilter) && (!q || (e.note || '').toLowerCase().includes(q) || (e.subcat || '').toLowerCase().includes(q) || (e.station || '').toLowerCase().includes(q)));
-            if (!items.length) { container.innerHTML = `<div class="text-center py-12 text-zinc-500 text-sm bg-white dark:bg-surface-900 rounded-2xl border border-zinc-200 dark:border-zinc-800">Brak wpisów.</div>`; return; }
-            const icons = { fuel: 'fuel', service: 'wrench', fees: 'shield', other: 'sparkles' }, badgeCls = { fuel: 'bg-emerald-500/15 text-emerald-500', service: 'bg-amber-500/15 text-amber-500', fees: 'bg-blue-500/15 text-blue-500', other: 'bg-purple-500/15 text-purple-500' };
-            container.innerHTML = items.map(e => {
-                const st = fuelStats[e.id], title = e.category === 'fuel' ? `Tankowanie ${e.fuelType || 'Pb95'} (${fmtNum(e.liters)} l)` : (e.subcat || CAT_LABELS[e.category]);
-                return `<div class="bg-white dark:bg-surface-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 flex items-center justify-between gap-3"><div class="flex items-start gap-3 min-w-0"><div class="w-10 h-10 rounded-xl shrink-0 flex items-center justify-center ${badgeCls[e.category]}"><i data-lucide="${icons[e.category]}" class="w-5 h-5"></i></div><div class="min-w-0"><div class="font-semibold text-sm flex items-center gap-1.5 flex-wrap"><span>${title}</span>${e.category === 'fuel' && e.station ? `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-amber-500/15 text-amber-500">${e.station}</span>` : ''}</div><div class="text-xs text-zinc-500 mt-0.5">${e.date} • ${fmtKm(e.odo)}${e.category === 'fuel' ? ` • ${fmtNum(e.pricePerLiter)} zł/l` : ''}</div>${e.note ? `<div class="text-xs text-zinc-400 mt-1 truncate">${e.note}</div>` : ''}${st ? `<div class="mt-1.5 inline-flex items-center gap-2 text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-500">${fmtNum(st.cons)} l/100km • ${fmtNum(st.fuelCostPerKm)} zł/km (+${st.dist} km)</div>` : ''}</div></div><div class="text-right shrink-0 flex flex-col items-end gap-2"><div class="font-extrabold text-sm sm:text-base">${fmtPLN(e.amount)}</div><div class="flex gap-1"><button onclick="openEntryModal('${e.id}')" class="p-1.5 rounded-lg hover:bg-zinc-200 dark:hover:bg-surface-800 text-zinc-500"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button><button onclick="deleteEntry('${e.id}')" class="p-1.5 rounded-lg hover:bg-red-500/15 text-zinc-500 hover:text-red-500"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></div></div></div>`;
-            }).join('');
-            lucide.createIcons();
+            const q = (document.getElementById('searchInput').value || '').toLowerCase();
+            const stFilter = document.getElementById('stationFilter').value;
+            const stations = [...new Set(state.entries.map(e => e.station).filter(Boolean))];
+            const sel = document.getElementById('stationFilter');
+            const prev = sel.value;
+            sel.innerHTML = '<option value="">Wszystkie stacje</option>' + stations.map(s => `<option value="${s}">${s}</option>`).join('');
+            sel.value = prev;
+
+            const items = state.entries.slice().sort((a, b) => b.odo - a.odo).filter(e => {
+                if (stFilter && e.station !== stFilter) return false;
+                const hay = `${e.date} ${e.station} ${e.subcat} ${e.note}`.toLowerCase();
+                return !q || hay.includes(q);
+            });
+
+            document.getElementById('historyList').innerHTML = items.map(e => `
+                <div class="p-3 rounded-xl bg-slate-900/65 border border-slate-700/40 flex items-center justify-between gap-2">
+                    <div>
+                        <div class="font-semibold text-sm">${e.date} · ${e.odo} km ${e.station ? `<span class="pill ml-1">${e.station}</span>` : e.subcat ? `<span class="pill ml-1">${e.subcat}</span>` : ''}</div>
+                        <div class="text-xs text-slate-400">${e.type === 'fuel' ? `${e.liters} L × ${e.price} zł` : 'Koszt'} ${e.note ? '· ' + e.note : ''}</div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-bold">${e.amount.toFixed(2)} zł</span>
+                        <button class="btn h-8 px-2.5 text-xs" onclick='openEntryForm(${JSON.stringify(e)})'>Edytuj</button>
+                        <button class="btn h-8 px-2.5 text-xs text-rose-400" onclick="deleteEntry(${e.id})">×</button>
+                    </div>
+                </div>
+            `).join('');
         }
 
-        function renderCourier() {
-            const filterSel = document.getElementById('courierPeriodFilter'), currentMonthVal = filterSel.value || 'all';
-            const months = [...new Set(appData.courierRoutes.map(r => r.date.slice(0, 7)))].sort().reverse();
-            filterSel.innerHTML = '<option value="all">Wszystkie miesiące</option>' + months.map(mo => `<option value="${mo}">${mo}</option>`).join('');
-            if (months.includes(currentMonthVal)) filterSel.value = currentMonthVal;
-            const activePeriod = filterSel.value, routes = [...appData.courierRoutes].filter(r => activePeriod === 'all' || r.date.slice(0, 7) === activePeriod).sort((a, b) => b.date.localeCompare(a.date));
-            const m = computeMetrics(getSortedEntries()), tcoPerKm = m.tcoPerKm || 0.70, fuelPerKm = m.fuelPerKm || 0.42;
-            let totalPkg = 0, totalDist = 0, totalRev = 0, totalRevPkg = 0, totalRevKm = 0;
-            routes.forEach(r => { totalPkg += Number(r.packages) || 0; totalDist += Number(r.distance) || 0; const rP = (Number(r.packages) || 0) * (Number(r.ratePkg) || 0), rK = (Number(r.distance) || 0) * (Number(r.rateKm) || 0); totalRevPkg += rP; totalRevKm += rK; totalRev += rP + rK; });
-            const totalCostTco = totalDist * tcoPerKm, netProfit = totalRev - totalCostTco;
-            document.getElementById('ckpiNetProfit').textContent = fmtPLN(netProfit);
-            document.getElementById('ckpiNetPerPkg').textContent = fmtPLN(totalPkg > 0 ? netProfit / totalPkg : 0);
-            document.getElementById('ckpiRevenue').textContent = fmtPLN(totalRev);
-            document.getElementById('ckpiRevBreakdown').textContent = `Paczki: ${fmtPLN(totalRevPkg)} • Km: ${fmtPLN(totalRevKm)}`;
-            document.getElementById('ckpiCost').textContent = fmtPLN(totalCostTco);
-            document.getElementById('ckpiFuelCostOnly').textContent = `Samo paliwo: ${fmtPLN(totalDist * fuelPerKm)}`;
-            document.getElementById('ckpiPackages').textContent = `${totalPkg} szt.`;
-            document.getElementById('ckpiDistance').textContent = `${fmtKm(totalDist)} • ${routes.length} tras`;
-
-            const cMonthMap = {};
-            appData.courierRoutes.forEach(r => { const k = r.date.slice(0, 7); if (!cMonthMap[k]) cMonthMap[k] = { rev: 0, cost: 0, pkg: 0 }; cMonthMap[k].rev += ((Number(r.packages) || 0) * (Number(r.ratePkg) || 0)) + ((Number(r.distance) || 0) * (Number(r.rateKm) || 0)); cMonthMap[k].cost += (Number(r.distance) || 0) * tcoPerKm; cMonthMap[k].pkg += Number(r.packages) || 0; });
-            const cLabels = Object.keys(cMonthMap).sort();
-            destroyChart('courierFin');
-            charts['courierFin'] = new Chart(document.getElementById('chartCourierFin'), { type: 'bar', data: { labels: cLabels, datasets: [{ label: 'Przychód (PLN)', data: cLabels.map(k => Number(cMonthMap[k].rev.toFixed(2))), backgroundColor: '#10b981', borderRadius: 5 }, { label: 'Koszt TCO (PLN)', data: cLabels.map(k => Number(cMonthMap[k].cost.toFixed(2))), backgroundColor: '#f59e0b', borderRadius: 5 }] }, options: { responsive: true, maintainAspectRatio: false } });
-            destroyChart('courierPkg');
-            charts['courierPkg'] = new Chart(document.getElementById('chartCourierPkg'), { type: 'bar', data: { labels: cLabels, datasets: [{ label: 'Liczba paczek', data: cLabels.map(k => cMonthMap[k].pkg), backgroundColor: '#3b82f6', borderRadius: 5 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } } });
-
-            const listEl = document.getElementById('courierList');
-            if (!routes.length) { listEl.innerHTML = `<div class="text-center py-10 text-zinc-500 text-xs bg-white dark:bg-surface-900 rounded-2xl border border-zinc-200 dark:border-zinc-800">Brak tras.</div>`; return; }
-            listEl.innerHTML = routes.map(r => {
-                const rev = ((Number(r.packages) || 0) * (Number(r.ratePkg) || 0)) + ((Number(r.distance) || 0) * (Number(r.rateKm) || 0)), cost = (Number(r.distance) || 0) * tcoPerKm, net = rev - cost;
-                return `<div class="bg-white dark:bg-surface-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 flex items-center justify-between gap-3"><div class="flex items-start gap-3 min-w-0"><div class="w-10 h-10 rounded-xl shrink-0 flex items-center justify-center bg-amber-500/15 text-amber-500"><i data-lucide="package" class="w-5 h-5"></i></div><div class="min-w-0"><div class="font-bold text-sm">${r.packages} paczek • ${fmtNum(r.distance, 1)} km</div><div class="text-xs text-zinc-500 mt-0.5">${r.date} • ${fmtNum(r.ratePkg)} zł/paczka • ${fmtNum(r.rateKm)} zł/km</div>${r.note ? `<div class="text-xs text-zinc-400 mt-0.5 truncate">${r.note}</div>` : ''}</div></div><div class="text-right shrink-0 flex flex-col items-end gap-1.5"><div class="font-extrabold text-sm ${net >= 0 ? 'text-emerald-500' : 'text-red-500'}">+${fmtPLN(net)}</div><div class="flex gap-1"><button onclick="openCourierModal('${r.id}')" class="p-1.5 rounded-lg hover:bg-zinc-200 dark:hover:bg-surface-800 text-zinc-500"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button><button onclick="deleteCourierRoute('${r.id}')" class="p-1.5 rounded-lg hover:bg-red-500/15 text-zinc-500 hover:text-red-500"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></div></div></div>`;
-            }).join('');
-            lucide.createIcons();
+        function renderCharts(m) {
+            if (chartFuel) chartFuel.destroy();
+            if (chartStations) chartStations.destroy();
+            chartFuel = new Chart(document.getElementById('chartFuel'), {
+                type: 'line',
+                data: {
+                    labels: m.segments.map(s => s.date),
+                    datasets: [{ label: 'L/100 km', data: m.segments.map(s => Number(s.l100.toFixed(2))), borderColor: '#ef4444', tension: 0.35 }]
+                },
+                options: { plugins: { legend: { labels: { color: '#cbd5e1' } } }, scales: { x: { ticks: { color: '#94a3b8' } }, y: { ticks: { color: '#94a3b8' } } } }
+            });
+            chartStations = new Chart(document.getElementById('chartStations'), {
+                type: 'bar',
+                data: {
+                    labels: m.stations.map(s => s.station),
+                    datasets: [{ label: 'km / 100 zł', data: m.stations.map(s => Math.round(s.avgKm100zl)), backgroundColor: '#dc2626', borderRadius: 8 }]
+                },
+                options: { plugins: { legend: { labels: { color: '#cbd5e1' } } }, scales: { x: { ticks: { color: '#94a3b8' } }, y: { ticks: { color: '#94a3b8' } } } }
+            });
         }
 
-        function setCourierDistMode(mode) {
-            courierDistMode = mode;
-            document.getElementById('cDistDirectWrap').classList.toggle('hidden', mode !== 'direct');
-            document.getElementById('cDistOdoWrap').classList.toggle('hidden', mode !== 'odo');
-            updateCourierPreview();
+        function saveSettings() {
+            state.settings.tankCapacity = Number(document.getElementById('cfgTank').value) || 50;
+            state.settings.monthlyFixed = Number(document.getElementById('cfgFixed').value) || 0;
+            state.settings.pkgRate = Number(document.getElementById('cfgPkgRate').value) || 0;
+            state.settings.kmRate = Number(document.getElementById('cfgKmRate').value) || 0;
+            saveState();
+            showToast('Zapisano ustawienia');
+            renderAll();
         }
-        function getCourierFormDistance() {
-            if (courierDistMode === 'direct') return parseFloat(document.getElementById('cDistance').value) || 0;
-            return Math.max(0, (parseFloat(document.getElementById('cOdoEnd').value) || 0) - (parseFloat(document.getElementById('cOdoStart').value) || 0));
+        function downloadFile(name, content, type) {
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([content], { type }));
+            a.download = name;
+            a.click();
         }
-        function updateCourierPreview() {
-            const dist = getCourierFormDistance(), pkg = parseInt(document.getElementById('cPackages').value, 10) || 0, rP = parseFloat(document.getElementById('cRatePkg').value) || 0, rK = parseFloat(document.getElementById('cRateKm').value) || 0;
-            const tco = computeMetrics(getSortedEntries()).tcoPerKm || 0.70, rev = (pkg * rP) + (dist * rK), cost = dist * tco, net = rev - cost;
-            document.getElementById('cPrevDist').textContent = `${fmtNum(dist, 1)} km`;
-            document.getElementById('cPrevRev').textContent = fmtPLN(rev);
-            document.getElementById('cPrevCost').textContent = fmtPLN(cost);
-            document.getElementById('cPrevNet').textContent = fmtPLN(net);
+        function exportJSON() { downloadFile('kosztometr-backup.json', JSON.stringify(state, null, 2), 'application/json'); }
+        function exportCSV() {
+            const rows = ['data,przebieg,typ,stacja,podkategoria,litry,cena,kwota,pelny,notatka'];
+            state.entries.forEach(e => rows.push([e.date, e.odo, e.type, e.station, e.subcat, e.liters, e.price, e.amount, e.full, `"${(e.note || '').replace(/"/g, '""')}"`].join(',')));
+            downloadFile('kosztometr-wpisy.csv', rows.join('\n'), 'text/csv;charset=utf-8');
         }
-        function openCourierModal(editId = null) {
-            document.getElementById('courierForm').reset(); document.getElementById('cId').value = ''; setCourierDistMode('direct');
-            if (editId) {
-                const r = appData.courierRoutes.find(x => x.id === editId); if (!r) return;
-                document.getElementById('courierModalTitle').textContent = 'Edytuj trasę'; document.getElementById('cId').value = r.id;
-                document.getElementById('cDate').value = r.date; document.getElementById('cPackages').value = r.packages;
-                document.getElementById('cDistance').value = r.distance; document.getElementById('cRatePkg').value = r.ratePkg; document.getElementById('cRateKm').value = r.rateKm; document.getElementById('cNote').value = r.note || '';
-            } else {
-                document.getElementById('courierModalTitle').textContent = 'Nowa trasa kurierska';
-                document.getElementById('cDate').value = new Date().toISOString().split('T')[0];
-                document.getElementById('cRatePkg').value = appData.settings.defaultRatePkg ?? 4.50; document.getElementById('cRateKm').value = appData.settings.defaultRateKm ?? 0.45;
-            }
-            updateCourierPreview(); switchTab('courier-form');
-        }
-        function cancelCourierForm() { switchTab('courier'); }
-        function saveCourierRoute(ev) {
-            ev.preventDefault();
-            const id = document.getElementById('cId').value || 'c_' + Date.now();
-            const route = { id, date: document.getElementById('cDate').value, packages: parseInt(document.getElementById('cPackages').value, 10) || 0, distance: getCourierFormDistance(), ratePkg: parseFloat(document.getElementById('cRatePkg').value) || 0, rateKm: parseFloat(document.getElementById('cRateKm').value) || 0, note: document.getElementById('cNote').value.trim() };
-            const idx = appData.courierRoutes.findIndex(x => x.id === id);
-            if (idx >= 0) appData.courierRoutes[idx] = route; else appData.courierRoutes.push(route);
-            saveData(); switchTab('courier'); showToast('Zapisano trasę');
-        }
-        function deleteCourierRoute(id) { customConfirm('Usuń trasę', 'Usunąć trasę?', () => { appData.courierRoutes = appData.courierRoutes.filter(x => x.id !== id); saveData(); renderCourier(); showToast('Usunięto'); }); }
-
-        function setCalcDist(v) { document.getElementById('calcDistance').value = v; updateCalculator(); }
-        function updateCalculator() {
-            const m = computeMetrics(getSortedEntries()), dist = parseFloat(document.getElementById('calcDistance').value) || 0, rev = parseFloat(document.getElementById('calcRevenue').value);
-            const cons = m.avgConsumption || 6.8, price = m.avgPrice || 6.15, tco = m.tcoPerKm || 0.70, liters = (dist * cons) / 100, fuelCost = liters * price, totalCost = dist * tco;
-            document.getElementById('calcFuelLiters').textContent = `${fmtNum(liters)} l paliwa`;
-            document.getElementById('calcFuelCost').textContent = fmtPLN(fuelCost);
-            document.getElementById('calcTotalCost').textContent = fmtPLN(totalCost);
-            const pCard = document.getElementById('calcProfitCard');
-            if (!isNaN(rev) && rev > 0) { pCard.classList.remove('hidden'); document.getElementById('calcProfitNet').textContent = fmtPLN(rev - totalCost); document.getElementById('calcProfitFuelOnly').textContent = `Po samym paliwie: ${fmtPLN(rev - fuelCost)}`; }
-            else pCard.classList.add('hidden');
+        function resetDemo() {
+            state = structuredClone(DEMO);
+            saveState();
+            showToast('Przywrócono dane demo');
+            renderAll();
         }
 
-        function selectStation(name) {
-            selectedStation = name;
-            document.querySelectorAll('.st-btn').forEach(btn => { const active = btn.dataset.st === name; btn.classList.toggle('bg-amber-500', active); btn.classList.toggle('text-zinc-950', active); btn.classList.toggle('border-amber-500', active); });
-            const customEl = document.getElementById('entryStationCustom'); customEl.classList.toggle('hidden', name !== 'Inna'); if (name === 'Inna') customEl.focus();
-        }
-        function highlightScannedField(id) { const el = document.getElementById(id); if (el) { el.classList.add('ring-2', 'ring-amber-400'); setTimeout(() => el.classList.remove('ring-2', 'ring-amber-400'), 3500); } }
-
-        async function handleImageScan(ev) {
-            const file = ev.target.files?.[0]; if (!file) return;
-            const loader = document.getElementById('scanLoader'), btn = document.getElementById('scanBtn');
-            loader.classList.remove('hidden'); loader.classList.add('flex'); btn.disabled = true;
-            try {
-                const base64Data = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result.split(',')[1]); r.onerror = rej; r.readAsDataURL(file); });
-                const apiKey = "";
-                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`, {
-                    method: 'POST', headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'Wyciągnij JSON: odometer, liters, pricePerLiter, totalCost, station, date (YYYY-MM-DD).' }, { inlineData: { mimeType: file.type || 'image/jpeg', data: base64Data } }] }], generationConfig: { responseMimeType: 'application/json' } })
-                });
-                const data = JSON.parse((await response.json()).candidates[0].content.parts[0].text);
-                if (data.odometer != null) { document.getElementById('entryOdo').value = Math.round(Number(data.odometer)); highlightScannedField('entryOdo'); }
-                if (data.liters != null) { document.getElementById('entryLiters').value = Number(data.liters).toFixed(2); highlightScannedField('entryLiters'); }
-                if (data.pricePerLiter != null) { document.getElementById('entryPricePerLiter').value = Number(data.pricePerLiter).toFixed(2); highlightScannedField('entryPricePerLiter'); }
-                if (data.totalCost != null) { document.getElementById('entryAmount').value = Number(data.totalCost).toFixed(2); highlightScannedField('entryAmount'); }
-                if (data.date && /^\d{4}-\d{2}-\d{2}$/.test(data.date)) { document.getElementById('entryDate').value = data.date; highlightScannedField('entryDate'); }
-                if (data.station) { const m = KNOWN_STATIONS.find(s => data.station.toLowerCase().includes(s.toLowerCase())); if (m) selectStation(m); else { selectStation('Inna'); document.getElementById('entryStationCustom').value = data.station; } }
-                showToast('Uzupełniono dane ze zdjęcia');
-            } catch { showToast('Nie udało się odczytać zdjęcia', 'error'); }
-            finally { loader.classList.add('hidden'); loader.classList.remove('flex'); btn.disabled = false; ev.target.value = ''; }
-        }
-
-        function setFormCategory(cat) {
-            currentFormCategory = cat;
-            document.querySelectorAll('.fcat-btn').forEach(btn => { const active = btn.dataset.fcat === cat; btn.classList.toggle('bg-white', active); btn.classList.toggle('dark:bg-surface-800', active); btn.classList.toggle('text-amber-500', active); });
-            document.getElementById('fuelFields').classList.toggle('hidden', cat !== 'fuel');
-            document.getElementById('subcatField').classList.toggle('hidden', cat === 'fuel');
-        }
-        function calcFuel(source) {
-            if (currentFormCategory !== 'fuel') return;
-            const l = parseFloat(document.getElementById('entryLiters').value), p = parseFloat(document.getElementById('entryPricePerLiter').value), a = parseFloat(document.getElementById('entryAmount').value);
-            if ((source === 'liters' || source === 'price') && l > 0 && p > 0) document.getElementById('entryAmount').value = (l * p).toFixed(2);
-            else if (source === 'amount' && a > 0 && p > 0 && !l) document.getElementById('entryLiters').value = (a / p).toFixed(2);
-        }
-        function updateOdoHint() {
-            const val = parseFloat(document.getElementById('entryOdo').value) || 0, sorted = getSortedEntries(), last = sorted.length ? sorted[sorted.length - 1].odo : appData.settings.initialOdo;
-            document.getElementById('odoHint').textContent = val - last > 0 ? `+${val - last} km od ostatniego wpisu` : '';
-        }
-        function openEntryModal(editId = null) {
-            document.getElementById('entryForm').reset(); document.getElementById('entryId').value = '';
-            if (editId) {
-                const e = appData.entries.find(x => x.id === editId); if (!e) return;
-                document.getElementById('modalTitle').textContent = 'Edytuj wpis'; document.getElementById('entryId').value = e.id; setFormCategory(e.category);
-                document.getElementById('entryDate').value = e.date; document.getElementById('entryOdo').value = e.odo; document.getElementById('entryAmount').value = e.amount; document.getElementById('entryNote').value = e.note || '';
-                if (e.category === 'fuel') { document.getElementById('entryLiters').value = e.liters || ''; document.getElementById('entryPricePerLiter').value = e.pricePerLiter || ''; document.getElementById('entryFullTank').checked = !!e.fullTank; document.getElementById('entryFuelType').value = e.fuelType || 'Pb95'; selectStation(KNOWN_STATIONS.includes(e.station) ? e.station : 'Inna'); }
-                else document.getElementById('entrySubcat').value = e.subcat || 'Inne';
-            } else {
-                document.getElementById('modalTitle').textContent = 'Nowy wpis'; setFormCategory('fuel'); selectStation('Orlen');
-                document.getElementById('entryDate').value = new Date().toISOString().split('T')[0];
-                const sorted = getSortedEntries(); document.getElementById('entryOdo').value = sorted.length ? sorted[sorted.length - 1].odo : appData.settings.initialOdo;
-            }
-            updateOdoHint(); switchTab('entry-form');
-        }
-        function cancelEntryForm() { switchTab(lastMainTab || 'dashboard'); }
-        function saveEntry(ev) {
-            ev.preventDefault();
-            const id = document.getElementById('entryId').value || 'e_' + Date.now();
-            const entry = { id, category: currentFormCategory, date: document.getElementById('entryDate').value, odo: parseInt(document.getElementById('entryOdo').value, 10) || 0, amount: parseFloat(document.getElementById('entryAmount').value) || 0, note: document.getElementById('entryNote').value.trim() };
-            if (currentFormCategory === 'fuel') { entry.liters = parseFloat(document.getElementById('entryLiters').value) || 0; entry.pricePerLiter = parseFloat(document.getElementById('entryPricePerLiter').value) || 0; entry.fullTank = document.getElementById('entryFullTank').checked; entry.fuelType = document.getElementById('entryFuelType').value; entry.station = selectedStation === 'Inna' ? (document.getElementById('entryStationCustom').value.trim() || 'Inna') : selectedStation; }
-            else entry.subcat = document.getElementById('entrySubcat').value;
-            const idx = appData.entries.findIndex(x => x.id === id);
-            if (idx >= 0) appData.entries[idx] = entry; else appData.entries.push(entry);
-            saveData(); switchTab(lastMainTab || 'dashboard'); renderAll(); showToast('Zapisano wpis');
-        }
-        function deleteEntry(id) { customConfirm('Usuń wpis', 'Usunąć ten wpis?', () => { appData.entries = appData.entries.filter(x => x.id !== id); saveData(); renderAll(); showToast('Usunięto'); }); }
-
-        function populateSettingsForm() { document.getElementById('settingCarName').value = appData.settings.carName; document.getElementById('settingInitialOdo').value = appData.settings.initialOdo; document.getElementById('settingTankCap').value = appData.settings.tankCapacity || 50; document.getElementById('settingRatePkg').value = appData.settings.defaultRatePkg ?? 4.50; document.getElementById('settingRateKm').value = appData.settings.defaultRateKm ?? 0.45; }
-        function saveSettings() { appData.settings.carName = document.getElementById('settingCarName').value.trim() || 'Peugeot 206 1.1 (1999)'; appData.settings.initialOdo = parseInt(document.getElementById('settingInitialOdo').value, 10) || 0; appData.settings.tankCapacity = parseFloat(document.getElementById('settingTankCap').value) || 50; appData.settings.defaultRatePkg = parseFloat(document.getElementById('settingRatePkg').value) || 0; appData.settings.defaultRateKm = parseFloat(document.getElementById('settingRateKm').value) || 0; saveData(); renderAll(); showToast('Zapisano'); }
-        function downloadFile(content, filename, mime) { const blob = new Blob([content], { type: mime }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = filename; a.click(); URL.revokeObjectURL(url); }
-        function exportJSON() { downloadFile(JSON.stringify(appData, null, 2), 'koszty_peugeot206.json', 'application/json'); }
-        function importJSON(ev) { const file = ev.target.files[0]; if (!file) return; const r = new FileReader(); r.onload = (e) => { try { const p = JSON.parse(e.target.result); if (p && Array.isArray(p.entries)) { appData = { ...appData, ...p }; saveData(); renderAll(); showToast('Zaimportowano'); } } catch { showToast('Błąd JSON', 'error'); } }; r.readAsText(file); ev.target.value = ''; }
-        function exportCSV() { const rows = ['Data;Przebieg;Kategoria;Stacja;Kwota;Litry;Cena;Notatka', ...getSortedEntries().map(e => [e.date, e.odo, CAT_LABELS[e.category], e.station || '', e.amount, e.liters || '', e.pricePerLiter || '', `"${(e.note || '').replace(/"/g, '""')}"`].join(';'))]; downloadFile('\uFEFF' + rows.join('\n'), 'wydatki_peugeot206.csv', 'text/csv;charset=utf-8;'); }
-        function exportCourierCSV() { const rows = ['Data;Paczki;Km;StawkaPkg;StawkaKm;Notatka', ...appData.courierRoutes.map(r => [r.date, r.packages, r.distance, r.ratePkg, r.rateKm, `"${(r.note || '').replace(/"/g, '""')}"`].join(';'))]; downloadFile('\uFEFF' + rows.join('\n'), 'paczki_kilometrowka.csv', 'text/csv;charset=utf-8;'); }
-        function loadDemoDataConfirm() { customConfirm('Dane demo', 'Przywrócić dane demo?', () => { const d = getDemoData(); appData.entries = d.entries; appData.courierRoutes = d.courierRoutes; saveData(); renderAll(); }); }
-        function clearAllDataConfirm() { customConfirm('Wyczyść dane', 'Usunąć wszystkie dane?', () => { appData.entries = []; appData.courierRoutes = []; saveData(); renderAll(); }); }
-
-        window.addEventListener('DOMContentLoaded', () => { loadData(); switchTab('dashboard'); setPeriod('all'); });
+        document.getElementById('cfgTank').value = state.settings.tankCapacity;
+        document.getElementById('cfgFixed').value = state.settings.monthlyFixed;
+        document.getElementById('cfgPkgRate').value = state.settings.pkgRate;
+        document.getElementById('cfgKmRate').value = state.settings.kmRate;
+        renderAll();
     </script>
 </body>
 </html>
